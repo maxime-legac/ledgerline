@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline — les relevés de droits de vos artistes en 5 minutes</title>
+<meta name="description" content="Pour les labels de musique électronique&nbsp;: déposez les fichiers de ventes de votre distributeur et de Bandcamp, Ledgerline calcule la part de chaque artiste et prépare son relevé PDF. Vos chiffres ne quittent pas votre ordinateur.">
+<style>
+  :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;font-size:17px}
+  a{color:var(--accent)}
+  .large{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.barre{position:sticky;top:0;z-index:5;background:rgba(13,14,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  header.barre .large{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:20px;display:flex;align-items:center;gap:10px}
+  .logo i{display:inline-block;width:22px;height:22px;border-radius:6px;background:conic-gradient(var(--accent) 0 50%,var(--accent2) 50% 100%)}
+  .langues button{background:none;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+  .langues button.actif{color:var(--fond);background:var(--accent);border-color:var(--accent)}
+  .hero{padding:88px 24px 56px;text-align:center}
+  .etiquette{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(198,255,61,.35);padding:4px 12px;border-radius:99px;margin-bottom:22px}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
+  .bouton{display:inline-block;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
+  .bouton:hover{filter:brightness(1.08)}
+  .petit{font-size:14px;color:var(--doux);margin-top:14px}
+  .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .apercu table{width:100%;border-collapse:collapse;font-size:15px}
+  .apercu th,.apercu td{padding:10px 12px;border-bottom:1px solid var(--trait)}
+  .apercu th{color:var(--doux);font-weight:600;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+  .apercu td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap}
+  section.large{padding-top:clamp(52px,8vw,80px)}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+  .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
+  .carte b.num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:rgba(124,92,255,.18);color:#b9a9ff;margin-bottom:14px}
+  .carte h3{font-size:19px;margin-bottom:8px}
+  .carte p{color:var(--doux);font-size:16px}
+  .prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px}
+  .prix .carte .montant{font-size:40px;font-weight:800;margin:6px 0 2px}
+  .prix .carte.mise{border-color:var(--accent)}
+  .prix ul{list-style:none;margin-top:14px}
+  .prix li{padding:5px 0;color:var(--doux)}
+  .prix li::before{content:"✓  ";color:var(--accent)}
+  form{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:28px;max-width:640px;display:grid;gap:16px}
+  label{font-size:15px;color:var(--doux);display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;background:var(--fond);color:var(--texte);border:1px solid var(--trait);border-radius:10px;padding:12px 14px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .retour{padding:14px;border-radius:10px;background:rgba(198,255,61,.1);color:var(--accent);display:none}
+  details{border-bottom:1px solid var(--trait);padding:18px 0;max-width:760px}
+  summary{cursor:pointer;font-weight:600;font-size:18px}
+  details p{color:var(--doux);margin-top:10px}
+  footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
+  footer a{color:var(--doux)}
+  [data-l="en"]{display:none}
+  body.en [data-l="fr"]{display:none}
+  body.en [data-l="en"]{display:revert}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net{display:none}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
+  .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="barre"><div class="large">
+  <div class="logo"><i></i>Ledgerline</div>
+  <div class="langues"><button id="b-fr" class="actif" onclick="langue('fr')">FR</button> <button id="b-en" onclick="langue('en')">EN</button></div>
+</div></header>
+
+<main>
+<div class="hero large">
+  <span class="etiquette" data-l="fr">Pour les labels de musique électronique</span>
+  <span class="etiquette" data-l="en">For electronic music labels</span>
+  <h1 data-l="fr">Les relevés de vos artistes en <em>5&nbsp;minutes</em>, pas en un week-end.</h1>
+  <h1 data-l="en">Your artist statements in <em>5&nbsp;minutes</em>, not a whole weekend.</h1>
+  <p class="sous" data-l="fr">Déposez les fichiers de ventes de votre distributeur et de Bandcamp. Ledgerline calcule la part de chaque artiste, déduit les avances et les frais, et prépare son relevé en PDF. Vos chiffres ne quittent jamais votre ordinateur.</p>
+  <p class="sous" data-l="en">Drop in the sales reports from your distributor and Bandcamp. Ledgerline works out each artist's share, recoups advances and costs, and prepares their PDF statement. Your numbers never leave your computer.</p>
+  <a class="bouton" href="#liste" data-l="fr">Rejoindre la liste d'attente</a>
+  <a class="bouton" href="#liste" data-l="en">Join the waitlist</a>
+  <p class="petit" data-l="fr">Les 50 premiers labels inscrits&nbsp;: 3 mois offerts à l'ouverture.</p>
+  <p class="petit" data-l="en">First 50 labels on the list: 3 months free at launch.</p>
+
+  <div class="apercu" aria-hidden="true">
+    <table>
+      <tr><th data-l="fr">Artiste</th><th data-l="en">Artist</th><th class="n net" data-l="fr">Ventes nettes</th><th class="n net" data-l="en">Net sales</th><th class="n" data-l="fr">Avance déduite</th><th class="n" data-l="en">Recouped</th><th class="n" data-l="fr">À payer</th><th class="n" data-l="en">Payable</th><th></th></tr>
+      <tr><td>Nadia Kross</td><td class="n net">1 284,60&nbsp;€</td><td class="n">0,00&nbsp;€</td><td class="n">642,30&nbsp;€</td><td class="pdf">PDF ↓</td></tr>
+      <tr><td>Ølm</td><td class="n net">612,15&nbsp;€</td><td class="n">−150,00&nbsp;€</td><td class="n">156,08&nbsp;€</td><td class="pdf">PDF ↓</td></tr>
+      <tr><td>Verso Dub</td><td class="n net">97,40&nbsp;€</td><td class="n">0,00&nbsp;€</td><td class="n">48,70&nbsp;€</td><td class="pdf">PDF ↓</td></tr>
+    </table>
+  </div>
+</div>
+
+<section class="large">
+  <h2 data-l="fr">Trois étapes, et c'est fini</h2>
+  <h2 data-l="en">Three steps, done</h2>
+  <p class="intro" data-l="fr">Fini le tableur qu'on refait chaque trimestre, les copier-coller entre onglets et les artistes qui attendent leur relevé.</p>
+  <p class="intro" data-l="en">No more rebuilding the spreadsheet every quarter, copy-pasting between tabs, or artists waiting for their statement.</p>
+  <div class="grille">
+    <div class="carte"><b class="num">1</b>
+      <h3 data-l="fr">Déposez vos fichiers</h3><h3 data-l="en">Drop your files</h3>
+      <p data-l="fr">Les CSV de votre distributeur, de Bandcamp, de vos ventes de vinyles. Les colonnes sont reconnues toutes seules.</p>
+      <p data-l="en">CSV reports from your distributor, Bandcamp, your vinyl sales. Columns are detected automatically.</p></div>
+    <div class="carte"><b class="num">2</b>
+      <h3 data-l="fr">Indiquez les parts</h3><h3 data-l="en">Set the splits</h3>
+      <p data-l="fr">50&nbsp;% pour l'un, 60&nbsp;% pour l'autre, un remix partagé à deux&nbsp;: vous le réglez une fois, c'est gardé pour la suite.</p>
+      <p data-l="en">50% for one, 60% for another, a remix split two ways: set it once, it's remembered.</p></div>
+    <div class="carte"><b class="num">3</b>
+      <h3 data-l="fr">Envoyez les relevés</h3><h3 data-l="en">Send the statements</h3>
+      <p data-l="fr">Un PDF clair par artiste, titre par titre et magasin par magasin, avec le montant à payer.</p>
+      <p data-l="en">One clear PDF per artist, track by track and store by store, with the amount to pay.</p></div>
+  </div>
+</section>
+
+<section class="large">
+  <h2 data-l="fr">Pensé pour les labels électroniques</h2>
+  <h2 data-l="en">Built for electronic labels</h2>
+  <div class="grille quatre">
+    <div class="carte"><h3 data-l="fr">Avances et frais</h3><h3 data-l="en">Advances and costs</h3>
+      <p data-l="fr">Avance, mastering, pressage&nbsp;: déduits de la part de l'artiste avant tout paiement, et reportés d'un relevé à l'autre.</p>
+      <p data-l="en">Advances, mastering, pressing: recouped from the artist's share before any payout, and carried over between statements.</p></div>
+    <div class="carte"><h3 data-l="fr">Remixes et EP à plusieurs</h3><h3 data-l="en">Remixes and various-artists EPs</h3>
+      <p data-l="fr">Un remix partagé entre l'artiste et le remixeur, un EP à quatre artistes&nbsp;: chaque titre a ses propres parts.</p>
+      <p data-l="en">A remix split between the original artist and the remixer, a four-artist EP: each track gets its own splits.</p></div>
+    <div class="carte"><h3 data-l="fr">Vos chiffres restent chez vous</h3><h3 data-l="en">Your numbers stay with you</h3>
+      <p data-l="fr">Le calcul se fait dans votre navigateur. Aucun fichier de ventes n'est envoyé sur un serveur.</p>
+      <p data-l="en">Everything is computed in your browser. No sales file is uploaded to a server.</p></div>
+    <div class="carte"><h3 data-l="fr">Sans installation</h3><h3 data-l="en">Nothing to install</h3>
+      <p data-l="fr">Une simple page web, rien à installer. Pas de démo à réserver ni d'appel commercial. Relevés en français ou en anglais.</p>
+      <p data-l="en">Just a web page, nothing to install. No demo to book, no sales call. Statements in English or French.</p></div>
+  </div>
+</section>
+
+<section class="large">
+  <h2 data-l="fr">Prix prévus</h2>
+  <h2 data-l="en">Planned pricing</h2>
+  <div class="prix">
+    <div class="carte"><h3 data-l="fr">Petit label</h3><h3 data-l="en">Small label</h3>
+      <div class="montant" data-l="fr">0&nbsp;€</div><div class="montant" data-l="en">€0</div>
+      <p data-l="fr">jusqu'à 3 artistes</p><p data-l="en">up to 3 artists</p>
+      <ul><li data-l="fr">Relevés PDF illimités</li><li data-l="en">Unlimited PDF statements</li><li data-l="fr">Avances et frais</li><li data-l="en">Advances and costs</li></ul></div>
+    <div class="carte mise"><h3 data-l="fr">Label</h3><h3 data-l="en">Label</h3>
+      <div class="montant" data-l="fr">9&nbsp;€ <small style="font-size:16px;color:var(--doux)">/ mois</small></div>
+      <div class="montant" data-l="en">€9 <small style="font-size:16px;color:var(--doux)">/ month</small></div>
+      <p data-l="fr">artistes illimités</p><p data-l="en">unlimited artists</p>
+      <ul><li data-l="fr">Tout le gratuit</li><li data-l="en">Everything in Free</li><li data-l="fr">Envoi des relevés par e-mail</li><li data-l="en">Email statements to artists</li><li data-l="fr">Historique des périodes</li><li data-l="en">Statement history</li></ul></div>
+  </div>
+</section>
+
+<section class="large" id="liste">
+  <h2 data-l="fr">Rejoindre la liste d'attente</h2>
+  <h2 data-l="en">Join the waitlist</h2>
+  <p class="intro" data-l="fr">On vous écrit dès l'ouverture. Les 50 premiers labels ont 3 mois offerts.</p>
+  <p class="intro" data-l="en">We'll email you at launch. The first 50 labels get 3 months free.</p>
+  <form id="formulaire">
+    <div class="deux">
+      <label><span data-l="fr">Nom du label</span><span data-l="en">Label name</span><input name="label" required maxlength="120"></label>
+      <label><span data-l="fr">E-mail</span><span data-l="en">Email</span><input name="email" type="email" required maxlength="160"></label>
+    </div>
+    <div class="deux">
+      <label><span data-l="fr">Nombre d'artistes</span><span data-l="en">Number of artists</span>
+        <select name="artistes"><option>1–3</option><option>4–10</option><option>11–30</option><option>30+</option></select></label>
+      <label><span data-l="fr">Distributeur(s)</span><span data-l="en">Distributor(s)</span><input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
+    </div>
+    <label><span data-l="fr">Qu'est-ce qui vous prend le plus de temps aujourd'hui&nbsp;? (facultatif)</span><span data-l="en">What takes you the most time today? (optional)</span><textarea name="douleur" rows="3" maxlength="1000"></textarea></label>
+    <button class="bouton" type="submit"><span data-l="fr">M'inscrire</span><span data-l="en">Sign me up</span></button>
+    <p class="petit" style="margin:0" data-l="fr">Votre e-mail sert seulement à vous prévenir de l'ouverture. Un lien de désinscription dans chaque message.</p>
+    <p class="petit" style="margin:0" data-l="en">Your email is only used to tell you when we launch. Unsubscribe link in every message.</p>
+    <div class="retour" id="retour"></div>
+  </form>
+</section>
+
+<section class="large">
+  <h2 data-l="fr">Questions</h2><h2 data-l="en">Questions</h2>
+  <details><summary><span data-l="fr">Quels distributeurs&nbsp;?</span><span data-l="en">Which distributors?</span></summary>
+    <p data-l="fr">Tous ceux qui vous laissent télécharger vos ventes en fichier CSV ou TSV, comme Bandcamp ou DistroKid. Si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu.</p>
+    <p data-l="en">Any that lets you download your sales as a CSV or TSV file, like Bandcamp or DistroKid. If a column isn't detected, you pick it once and it's remembered.</p></details>
+  <details><summary><span data-l="fr">Où vont mes données&nbsp;?</span><span data-l="en">Where does my data go?</span></summary>
+    <p data-l="fr">Nulle part&nbsp;: le calcul se fait dans votre navigateur et vos réglages restent sur votre ordinateur.</p>
+    <p data-l="en">Nowhere: the maths runs in your browser and your settings stay on your computer.</p></details>
+  <details><summary><span data-l="fr">Plusieurs devises&nbsp;?</span><span data-l="en">Multiple currencies?</span></summary>
+    <p data-l="fr">Oui&nbsp;: chaque fichier garde sa devise, et Ledgerline convertit dans la devise de vos relevés au taux que vous indiquez.</p>
+    <p data-l="en">Yes: each file keeps its currency, and Ledgerline converts to your statement currency at the rate you set.</p></details>
+</section>
+</main>
+
+<footer><div class="large">
+  <p>Ledgerline · <a href="mentions-legales.html" id="mentions"><span data-l="fr">Mentions légales et données</span><span data-l="en">Legal notice and data</span></a> · <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></p>
+</div></footer>
+
+<script>
+  // Réception des inscriptions (voir NOTES.md) : vide = aperçu. Google Forms : l'adresse « …/formResponse » du
+  // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
+  const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/105Ejox6WczmC2ZZXpF-dlwKqhW42nupzB7nfqh5WZ2Y/formResponse";
+  const CHAMPS_GOOGLE = { label: "entry.878934424", email: "entry.1034104048", artistes: "entry.2114678658", distributeur: "entry.751273285", douleur: "entry.1747616551", langue: "entry.1253502367" };
+  function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;
+    document.getElementById('b-fr').classList.toggle('actif', l==='fr');document.getElementById('b-en').classList.toggle('actif', l==='en');
+    try{localStorage.setItem('ledgerline-langue', l)}catch(e){}}
+  (function(){let l='fr';try{l=localStorage.getItem('ledgerline-langue')||(navigator.language||'fr').slice(0,2)}catch(e){}
+    if(l!=='fr')langue('en')})();
+  document.getElementById('formulaire').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const en=document.body.classList.contains('en'), r=document.getElementById('retour');
+    const donnees=Object.fromEntries(new FormData(e.target).entries()); donnees.langue=en?'en':'fr'; donnees.date=new Date().toISOString();
+    r.style.display='block';
+    if(!ADRESSE_FORMULAIRE){ r.textContent = en ? 'Thanks! (Preview: sign-ups are not connected yet.)' : 'Merci ! (Aperçu : les inscriptions ne sont pas encore reliées.)'; return; }
+    if(ADRESSE_FORMULAIRE.includes('docs.google.com/forms')){
+      const corps=new URLSearchParams();
+      for(const [cle,entree] of Object.entries(CHAMPS_GOOGLE)) if(entree && donnees[cle]!=null) corps.append(entree, donnees[cle]);
+      try{ await fetch(ADRESSE_FORMULAIRE,{method:'POST',mode:'no-cors',body:corps});
+        r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.'; e.target.reset();
+      }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
+      return;
+    }
+    try{ const rep=await fetch(ADRESSE_FORMULAIRE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(donnees)});
+      r.textContent = rep.ok ? (en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.') : (en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.');
+      if(rep.ok) e.target.reset();
+    }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
+  });
+</script>
+</body>
+</html>
