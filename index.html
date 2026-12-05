@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ledgerline — les relevés de droits de vos artistes en 5 minutes</title>
-<meta name="description" content="Pour les labels de musique électronique&nbsp;: déposez les fichiers de ventes de votre distributeur et de Bandcamp, Ledgerline calcule la part de chaque artiste et prépare son relevé PDF. Vos chiffres ne quittent pas votre ordinateur.">
+<meta name="description" content="Pour les labels de musique électronique&nbsp;: déposez les fichiers de ventes de votre distributeur et de Bandcamp, Ledgerline calcule la part de chaque artiste et prépare son relevé PDF. Vos fichiers de ventes restent sur votre ordinateur.">
+<link rel="canonical" href="https://maxime-legac.github.io/ledgerline/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledgerline">
+<meta property="og:title" content="Ledgerline — les relevés de droits de vos artistes en 5 minutes">
+<meta property="og:description" content="Pour les labels de musique électronique&nbsp;: déposez les fichiers de ventes de votre distributeur et de Bandcamp, Ledgerline prépare le relevé PDF de chaque artiste.">
+<meta property="og:url" content="https://maxime-legac.github.io/ledgerline/">
+<meta property="og:image" content="https://maxime-legac.github.io/ledgerline/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ledgerline&nbsp;: les relevés de vos artistes en 5 minutes, pas en un week-end.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -15,7 +31,7 @@
   header.barre{position:sticky;top:0;z-index:5;background:rgba(13,14,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
   header.barre .large{display:flex;align-items:center;justify-content:space-between;height:64px}
   .logo{font-weight:800;letter-spacing:.5px;font-size:20px;display:flex;align-items:center;gap:10px}
-  .logo i{display:inline-block;width:22px;height:22px;border-radius:6px;background:conic-gradient(var(--accent) 0 50%,var(--accent2) 50% 100%)}
+  .logo svg{width:30px;height:30px;flex:none}
   .langues button{background:none;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
   .langues button.actif{color:var(--fond);background:var(--accent);border-color:var(--accent)}
   .hero{padding:88px 24px 56px;text-align:center}
@@ -30,8 +46,14 @@
   .apercu table{width:100%;border-collapse:collapse;font-size:15px}
   .apercu th,.apercu td{padding:10px 12px;border-bottom:1px solid var(--trait)}
   .apercu th{color:var(--doux);font-weight:600;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
-  .apercu td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap}
+  .apercu td.n,.apercu th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .apercu td:first-child{white-space:nowrap}
+  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:none}
+  .apercu .pdf:hover{text-decoration:underline}
+  .apercu + .petit{margin-top:16px}
+  .outil{margin:0}
+  .outil img{display:block;width:100%;height:auto;border-radius:var(--rayon);border:1px solid var(--trait);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .outil figcaption{color:var(--doux);font-size:15px;margin-top:14px}
   section.large{padding-top:clamp(52px,8vw,80px)}
   h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
   .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
@@ -57,17 +79,19 @@
   details p{color:var(--doux);margin-top:10px}
   footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
   footer a{color:var(--doux)}
+  .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body:not(.outil) [data-outil],body.outil [data-sans-outil]{display:none !important}
   [data-l="en"]{display:none}
   body.en [data-l="fr"]{display:none}
   body.en [data-l="en"]{display:revert}
-  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net{display:none}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
   .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
   @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="barre"><div class="large">
-  <div class="logo"><i></i>Ledgerline</div>
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</div>
   <div class="langues"><button id="b-fr" class="actif" onclick="langue('fr')">FR</button> <button id="b-en" onclick="langue('en')">EN</button></div>
 </div></header>
 
@@ -75,23 +99,27 @@
 <div class="hero large">
   <span class="etiquette" data-l="fr">Pour les labels de musique électronique</span>
   <span class="etiquette" data-l="en">For electronic music labels</span>
-  <h1 data-l="fr">Les relevés de vos artistes en <em>5&nbsp;minutes</em>, pas en un week-end.</h1>
+  <h1 data-l="fr">Les relevés de vos artistes en <em>5&nbsp;minutes</em>, pas en un week&#8209;end.</h1>
   <h1 data-l="en">Your artist statements in <em>5&nbsp;minutes</em>, not a whole weekend.</h1>
-  <p class="sous" data-l="fr">Déposez les fichiers de ventes de votre distributeur et de Bandcamp. Ledgerline calcule la part de chaque artiste, déduit les avances et les frais, et prépare son relevé en PDF. Vos chiffres ne quittent jamais votre ordinateur.</p>
-  <p class="sous" data-l="en">Drop in the sales reports from your distributor and Bandcamp. Ledgerline works out each artist's share, recoups advances and costs, and prepares their PDF statement. Your numbers never leave your computer.</p>
-  <a class="bouton" href="#liste" data-l="fr">Rejoindre la liste d'attente</a>
-  <a class="bouton" href="#liste" data-l="en">Join the waitlist</a>
-  <p class="petit" data-l="fr">Les 50 premiers labels inscrits&nbsp;: 3 mois offerts à l'ouverture.</p>
-  <p class="petit" data-l="en">First 50 labels on the list: 3 months free at launch.</p>
+  <p class="sous" data-l="fr">Déposez les fichiers de ventes de votre distributeur et de Bandcamp. Ledgerline calcule la part de chaque artiste, déduit les avances et les frais, et prépare son relevé en PDF. Vos fichiers de ventes ne sont jamais envoyés sur un serveur.</p>
+  <p class="sous" data-l="en">Drop in the sales reports from your distributor and Bandcamp. Ledgerline works out each artist's share, recoups advances and costs, and prepares their PDF statement. Your sales files are never uploaded to a server.</p>
+  <a class="bouton" href="#liste" data-l="fr"><span data-sans-outil>Rejoindre la liste d'attente</span><span data-outil>Essayer l'outil gratuitement</span></a>
+  <a class="bouton" href="#liste" data-l="en"><span data-sans-outil>Join the waitlist</span><span data-outil>Try the tool for free</span></a>
+  <p class="petit" data-l="fr"><span data-outil>Inscription en 30&nbsp;secondes, puis l'outil s'ouvre. </span>Les 50 premiers labels inscrits&nbsp;: 3 mois offerts à l'ouverture.</p>
+  <p class="petit" data-l="en"><span data-outil>Sign up in 30 seconds, then the tool opens. </span>First 50 labels on the list: 3 months free at launch.</p>
 
-  <div class="apercu" aria-hidden="true">
+  <div class="apercu">
     <table>
-      <tr><th data-l="fr">Artiste</th><th data-l="en">Artist</th><th class="n net" data-l="fr">Ventes nettes</th><th class="n net" data-l="en">Net sales</th><th class="n" data-l="fr">Avance déduite</th><th class="n" data-l="en">Recouped</th><th class="n" data-l="fr">À payer</th><th class="n" data-l="en">Payable</th><th></th></tr>
-      <tr><td>Nadia Kross</td><td class="n net">1 284,60&nbsp;€</td><td class="n">0,00&nbsp;€</td><td class="n">642,30&nbsp;€</td><td class="pdf">PDF ↓</td></tr>
-      <tr><td>Ølm</td><td class="n net">612,15&nbsp;€</td><td class="n">−150,00&nbsp;€</td><td class="n">156,08&nbsp;€</td><td class="pdf">PDF ↓</td></tr>
-      <tr><td>Verso Dub</td><td class="n net">97,40&nbsp;€</td><td class="n">0,00&nbsp;€</td><td class="n">48,70&nbsp;€</td><td class="pdf">PDF ↓</td></tr>
+      <thead><tr><th scope="col" data-l="fr">Artiste</th><th scope="col" data-l="en">Artist</th><th scope="col" class="n net" data-l="fr">Ventes nettes</th><th scope="col" class="n net" data-l="en">Net sales</th><th scope="col" class="n droits" data-l="fr">Droits</th><th scope="col" class="n droits" data-l="en">Royalties</th><th scope="col" class="n" data-l="fr">Avance déduite</th><th scope="col" class="n" data-l="en">Recouped</th><th scope="col" class="n" data-l="fr">À payer</th><th scope="col" class="n" data-l="en">Payable</th><th scope="col"><span class="cache" data-l="fr">Relevé</span><span class="cache" data-l="en">Statement</span></th></tr></thead>
+      <tbody>
+      <tr><td>Nadia Kross</td><td class="n net"><span data-l="fr">370,35&nbsp;€</span><span data-l="en">€370.35</span></td><td class="n droits"><span data-l="fr">174,55&nbsp;€</span><span data-l="en">€174.55</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td class="n"><span data-l="fr">174,55&nbsp;€</span><span data-l="en">€174.55</span></td><td><a class="pdf" href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Nadia Kross</span><span class="cache" data-l="en">: Nadia Kross’s statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Ølm</td><td class="n net"><span data-l="fr">602,65&nbsp;€</span><span data-l="en">€602.65</span></td><td class="n droits"><span data-l="fr">290,70&nbsp;€</span><span data-l="en">€290.70</span></td><td class="n"><span data-l="fr">−290,70&nbsp;€</span><span data-l="en">−€290.70</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td><a class="pdf" href="releve-exemple-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Ølm</span><span class="cache" data-l="en">: Ølm’s statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Verso Dub</td><td class="n net"><span data-l="fr">55,50&nbsp;€</span><span data-l="en">€55.50</span></td><td class="n droits"><span data-l="fr">33,30&nbsp;€</span><span data-l="en">€33.30</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td class="n"><span data-l="fr">33,30&nbsp;€</span><span data-l="en">€33.30</span></td><td><a class="pdf" href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Verso Dub</span><span class="cache" data-l="en">: Verso Dub’s statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      </tbody>
     </table>
   </div>
+  <p class="petit" data-l="fr">Chiffres d'exemple. Cliquez sur «&nbsp;PDF&nbsp;» pour ouvrir un vrai relevé préparé par l'outil.</p>
+  <p class="petit" data-l="en">Sample figures. Click “PDF” to open a real statement made by the tool.</p>
 </div>
 
 <section class="large">
@@ -116,6 +144,17 @@
 </section>
 
 <section class="large">
+  <h2 data-l="fr">L'outil, tel quel</h2>
+  <h2 data-l="en">The tool itself</h2>
+  <p class="intro" data-l="fr">L'écran du résultat avec l'exemple fourni dans l'outil&nbsp;: la part de chaque artiste, l'avance déduite, et le relevé prêt à imprimer en PDF.</p>
+  <p class="intro" data-l="en">The results screen with the example that comes with the tool: each artist's share, the recouped advance, and the statement ready to print as a PDF.</p>
+  <figure class="outil">
+    <img src="outil.webp" width="2300" height="2537" loading="lazy" alt="Écran de résultat de Ledgerline&nbsp;: trois artistes, leurs droits, l'avance déduite et le relevé de droits d'Ølm.">
+    <figcaption><span data-l="fr">Chiffres d'exemple. Les trois relevés en PDF&nbsp;: <a href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</span><span data-l="en">Sample figures (interface in French for now). The three PDF statements: <a href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</span></figcaption>
+  </figure>
+</section>
+
+<section class="large">
   <h2 data-l="fr">Pensé pour les labels électroniques</h2>
   <h2 data-l="en">Built for electronic labels</h2>
   <div class="grille quatre">
@@ -125,7 +164,7 @@
     <div class="carte"><h3 data-l="fr">Remixes et EP à plusieurs</h3><h3 data-l="en">Remixes and various-artists EPs</h3>
       <p data-l="fr">Un remix partagé entre l'artiste et le remixeur, un EP à quatre artistes&nbsp;: chaque titre a ses propres parts.</p>
       <p data-l="en">A remix split between the original artist and the remixer, a four-artist EP: each track gets its own splits.</p></div>
-    <div class="carte"><h3 data-l="fr">Vos chiffres restent chez vous</h3><h3 data-l="en">Your numbers stay with you</h3>
+    <div class="carte"><h3 data-l="fr">Vos fichiers restent chez vous</h3><h3 data-l="en">Your files stay with you</h3>
       <p data-l="fr">Le calcul se fait dans votre navigateur. Aucun fichier de ventes n'est envoyé sur un serveur.</p>
       <p data-l="en">Everything is computed in your browser. No sales file is uploaded to a server.</p></div>
     <div class="carte"><h3 data-l="fr">Sans installation</h3><h3 data-l="en">Nothing to install</h3>
@@ -146,15 +185,15 @@
       <div class="montant" data-l="fr">9&nbsp;€ <small style="font-size:16px;color:var(--doux)">/ mois</small></div>
       <div class="montant" data-l="en">€9 <small style="font-size:16px;color:var(--doux)">/ month</small></div>
       <p data-l="fr">artistes illimités</p><p data-l="en">unlimited artists</p>
-      <ul><li data-l="fr">Tout le gratuit</li><li data-l="en">Everything in Free</li><li data-l="fr">Envoi des relevés par e-mail</li><li data-l="en">Email statements to artists</li><li data-l="fr">Historique des périodes</li><li data-l="en">Statement history</li></ul></div>
+      <ul><li data-l="fr">Tout ce qu'offre la formule gratuite</li><li data-l="en">Everything in the free plan</li><li data-l="fr">Envoi des relevés par e-mail</li><li data-l="en">Email statements to artists</li><li data-l="fr">Historique des périodes</li><li data-l="en">Statement history</li></ul></div>
   </div>
 </section>
 
 <section class="large" id="liste">
-  <h2 data-l="fr">Rejoindre la liste d'attente</h2>
-  <h2 data-l="en">Join the waitlist</h2>
-  <p class="intro" data-l="fr">On vous écrit dès l'ouverture. Les 50 premiers labels ont 3 mois offerts.</p>
-  <p class="intro" data-l="en">We'll email you at launch. The first 50 labels get 3 months free.</p>
+  <h2 data-l="fr"><span data-sans-outil>Rejoindre la liste d'attente</span><span data-outil>Essayer Ledgerline</span></h2>
+  <h2 data-l="en"><span data-sans-outil>Join the waitlist</span><span data-outil>Try Ledgerline</span></h2>
+  <p class="intro" data-l="fr"><span data-outil>Juste après l'inscription, l'outil d'essai s'ouvre&nbsp;: vous pouvez l'utiliser tout de suite avec vos propres fichiers. </span>On vous écrit à l'ouverture de la version complète. Les 50 premiers labels inscrits auront 3 mois offerts.</p>
+  <p class="intro" data-l="en"><span data-outil>Right after you sign up, the trial tool opens: you can use it straight away with your own files. </span>We'll email you when the full version launches. The first 50 labels to sign up get 3 months free.</p>
   <form id="formulaire">
     <div class="deux">
       <label><span data-l="fr">Nom du label</span><span data-l="en">Label name</span><input name="label" required maxlength="120"></label>
@@ -166,9 +205,9 @@
       <label><span data-l="fr">Distributeur(s)</span><span data-l="en">Distributor(s)</span><input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
     </div>
     <label><span data-l="fr">Qu'est-ce qui vous prend le plus de temps aujourd'hui&nbsp;? (facultatif)</span><span data-l="en">What takes you the most time today? (optional)</span><textarea name="douleur" rows="3" maxlength="1000"></textarea></label>
-    <button class="bouton" type="submit"><span data-l="fr">M'inscrire</span><span data-l="en">Sign me up</span></button>
-    <p class="petit" style="margin:0" data-l="fr">Votre e-mail sert seulement à vous prévenir de l'ouverture. Un lien de désinscription dans chaque message.</p>
-    <p class="petit" style="margin:0" data-l="en">Your email is only used to tell you when we launch. Unsubscribe link in every message.</p>
+    <button class="bouton" type="submit"><span data-l="fr"><span data-sans-outil>M'inscrire</span><span data-outil>M'inscrire et essayer l'outil</span></span><span data-l="en"><span data-sans-outil>Sign me up</span><span data-outil>Sign up and try the tool</span></span></button>
+    <p class="petit" style="margin:0" data-l="fr">Votre e-mail sert seulement à vous prévenir de l'ouverture. Pour ne plus rien recevoir, répondez simplement «&nbsp;STOP&nbsp;». <a href="mentions-legales.html#donnees">Vos données</a></p>
+    <p class="petit" style="margin:0" data-l="en">Your email is only used to tell you when we launch. To stop hearing from us, just reply “STOP”. <a href="mentions-legales.html#donnees">Your data</a></p>
     <div class="retour" id="retour"></div>
   </form>
 </section>
@@ -176,25 +215,39 @@
 <section class="large">
   <h2 data-l="fr">Questions</h2><h2 data-l="en">Questions</h2>
   <details><summary><span data-l="fr">Quels distributeurs&nbsp;?</span><span data-l="en">Which distributors?</span></summary>
-    <p data-l="fr">Tous ceux qui vous laissent télécharger vos ventes en fichier CSV ou TSV, comme Bandcamp ou DistroKid. Si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu.</p>
-    <p data-l="en">Any that lets you download your sales as a CSV or TSV file, like Bandcamp or DistroKid. If a column isn't detected, you pick it once and it's remembered.</p></details>
+    <p data-l="fr">Tous ceux qui vous laissent télécharger vos ventes en fichier CSV ou TSV, comme Bandcamp ou DistroKid. Un fichier Excel (.xlsx)&nbsp;? Enregistrez-le d'abord en CSV depuis Excel. Si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu.</p>
+    <p data-l="en">Any that lets you download your sales as a CSV or TSV file, like Bandcamp or DistroKid. An Excel file (.xlsx)? Save it as CSV from Excel first. If a column isn't detected, you pick it once and it's remembered.</p></details>
   <details><summary><span data-l="fr">Où vont mes données&nbsp;?</span><span data-l="en">Where does my data go?</span></summary>
-    <p data-l="fr">Nulle part&nbsp;: le calcul se fait dans votre navigateur et vos réglages restent sur votre ordinateur.</p>
-    <p data-l="en">Nowhere: the maths runs in your browser and your settings stay on your computer.</p></details>
+    <p data-l="fr">Vos fichiers de ventes ne quittent pas votre ordinateur&nbsp;: le calcul se fait dans votre navigateur, et vos réglages restent chez vous.</p>
+    <p data-l="en">Your sales files never leave your computer: the maths runs in your browser and your settings stay with you.</p></details>
+  <details><summary><span data-l="fr">Mon distributeur n'est pas reconnu&nbsp;?</span><span data-l="en">My distributor isn't recognised?</span></summary>
+    <p data-l="fr">Choisissez les colonnes une fois, à la main&nbsp;: c'est retenu pour la suite. Vous pouvez aussi nous envoyer un fichier d'exemple (avec de faux chiffres si vous préférez) à <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>&nbsp;: on l'ajoute pour qu'il soit reconnu tout seul.</p>
+    <p data-l="en">Pick the columns once, by hand: it's remembered. You can also send us a sample file (with fake numbers if you prefer) at <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>: we'll add it so it's recognised automatically.</p></details>
+  <details data-outil><summary><span data-l="fr">La version d'essai est-elle gratuite&nbsp;?</span><span data-l="en">Is the trial free?</span></summary>
+    <p data-l="fr">Oui, entièrement, sans carte bancaire ni engagement. Les prix ci-dessus s'appliqueront à l'ouverture de la version complète, et on vous préviendra avant.</p>
+    <p data-l="en">Yes, completely: no card, no commitment. The prices above will apply when the full version launches, and we'll tell you beforehand.</p></details>
   <details><summary><span data-l="fr">Plusieurs devises&nbsp;?</span><span data-l="en">Multiple currencies?</span></summary>
     <p data-l="fr">Oui&nbsp;: chaque fichier garde sa devise, et Ledgerline convertit dans la devise de vos relevés au taux que vous indiquez.</p>
     <p data-l="en">Yes: each file keeps its currency, and Ledgerline converts to your statement currency at the rate you set.</p></details>
+  <details><summary><span data-l="fr">Qui est derrière Ledgerline&nbsp;?</span><span data-l="en">Who is behind Ledgerline?</span></summary>
+    <p data-l="fr">Maxime Le Gac, entrepreneur individuel en France. Ledgerline est un outil indépendant, fait pour les petits labels. Une question&nbsp;: <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>.</p>
+    <p data-l="en">Maxime Le Gac, a sole trader based in France. Ledgerline is an independent tool built for small labels. Any questions? Write to <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>.</p></details>
 </section>
 </main>
 
 <footer><div class="large">
-  <p>Ledgerline · <a href="mentions-legales.html" id="mentions"><span data-l="fr">Mentions légales et données</span><span data-l="en">Legal notice and data</span></a> · <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></p>
+  <p>Ledgerline · <span data-l="fr">fait en France par Maxime Le Gac</span><span data-l="en">made in France by Maxime Le Gac</span> · <a href="mentions-legales.html" id="mentions"><span data-l="fr">Mentions légales et données</span><span data-l="en">Legal notice and data</span></a> · <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></p>
 </div></footer>
 
 <script>
   // Réception des inscriptions (voir NOTES.md) : vide = aperçu. Google Forms : l'adresse « …/formResponse » du
   // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
   const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSeTbUJzXqpJbWKXTUnd4kjHnZZ7AuFkZY9f5TIA8TbKjexY3g/formResponse";
+  // Idée 6 : adresse de l'outil en ligne, montrée juste après l'inscription ; vide = pas encore en ligne.
+  const ADRESSE_OUTIL = "";
+  function merci(r,en){ r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.';
+    if(ADRESSE_OUTIL){ const a=document.createElement('a'); a.href=ADRESSE_OUTIL; a.textContent = en?'Try the tool now →':'Essayer l\'outil tout de suite →'; r.append(' ', a); } }
+  if (ADRESSE_OUTIL) document.body.classList.add('outil');
   const CHAMPS_GOOGLE = { label: "entry.878934424", email: "entry.1034104048", artistes: "entry.2114678658", distributeur: "entry.751273285", douleur: "entry.1747616551", langue: "entry.1253502367" };
   function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;
     document.getElementById('b-fr').classList.toggle('actif', l==='fr');document.getElementById('b-en').classList.toggle('actif', l==='en');
@@ -206,17 +259,17 @@
     const en=document.body.classList.contains('en'), r=document.getElementById('retour');
     const donnees=Object.fromEntries(new FormData(e.target).entries()); donnees.langue=en?'en':'fr'; donnees.date=new Date().toISOString();
     r.style.display='block';
-    if(!ADRESSE_FORMULAIRE){ r.textContent = en ? 'Thanks! (Preview: sign-ups are not connected yet.)' : 'Merci ! (Aperçu : les inscriptions ne sont pas encore reliées.)'; return; }
+    if(!ADRESSE_FORMULAIRE){ r.textContent = en ? 'Thanks! (Preview: sign-ups are not connected yet.)' : 'Merci\u00a0! (Aperçu\u00a0: les inscriptions ne sont pas encore reliées.)'; return; }
     if(ADRESSE_FORMULAIRE.includes('docs.google.com/forms')){
       const corps=new URLSearchParams();
       for(const [cle,entree] of Object.entries(CHAMPS_GOOGLE)) if(entree && donnees[cle]!=null) corps.append(entree, donnees[cle]);
       try{ await fetch(ADRESSE_FORMULAIRE,{method:'POST',mode:'no-cors',body:corps});
-        r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.'; e.target.reset();
+        merci(r,en); e.target.reset();
       }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
       return;
     }
     try{ const rep=await fetch(ADRESSE_FORMULAIRE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(donnees)});
-      r.textContent = rep.ok ? (en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.') : (en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.');
+      if(rep.ok) merci(r,en); else r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.';
       if(rep.ok) e.target.reset();
     }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
   });
