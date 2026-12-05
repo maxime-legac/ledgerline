@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ledgerline — mentions légales et données</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Mentions légales de Ledgerline : éditeur, hébergeurs, données de la liste d'attente, outil et statistiques de visite.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -36,7 +37,7 @@
 <body>
 <header>
   <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</a>
-  <div class="langues"><button id="b-fr" class="actif" onclick="langue('fr')">FR</button> <button id="b-en" onclick="langue('en')">EN</button></div>
+  <div class="langues" role="group" aria-label="Langue / Language"><button id="b-fr" class="actif" lang="fr" aria-pressed="true" onclick="langue('fr')">FR</button> <button id="b-en" lang="en" aria-pressed="false" onclick="langue('en')">EN</button></div>
 </header>
 <main>
   <h1><span data-l="fr">Mentions légales et données</span><span data-l="en">Legal notice and data</span></h1>
@@ -64,8 +65,8 @@
   <section id="donnees">
     <h2><span data-l="fr">Vos données (liste d'attente)</span><span data-l="en">Your data (waitlist)</span></h2>
     <ul data-l="fr">
-      <li><b>Qui les reçoit&nbsp;:</b> l'éditeur ci-dessus, seul.</li>
-      <li><b>Lesquelles&nbsp;:</b> le nom du label, l'e-mail, le nombre d'artistes, le ou les distributeurs, votre réponse libre et la langue de la page.</li>
+      <li><b>Qui les reçoit&nbsp;:</b> l'éditeur ci-dessus, seul. Google les conserve pour son compte (voir «&nbsp;Où&nbsp;»).</li>
+      <li><b>Lesquelles&nbsp;:</b> le nom du label, l'e-mail, le nombre d'artistes, le ou les distributeurs, votre réponse libre, la langue de la page et la date d'inscription.</li>
       <li><b>Pourquoi&nbsp;:</b> vous prévenir de l'ouverture et comprendre vos besoins. Base légale&nbsp;: votre consentement, donné en vous inscrivant.</li>
       <li><b>Où&nbsp;:</b> dans un formulaire Google (Google Forms), donc chez Google, y compris hors de l'Union européenne.</li>
       <li><b>Combien de temps&nbsp;:</b> jusqu'à l'ouverture, et au plus 12 mois après votre inscription.</li>
@@ -73,8 +74,8 @@
       <li><b>Cookies&nbsp;:</b> aucun. Seule la langue choisie est gardée dans votre navigateur.</li>
     </ul>
     <ul data-l="en">
-      <li><b>Who receives it:</b> the publisher above, and no one else.</li>
-      <li><b>What:</b> your label name, email, number of artists, distributor(s), your free-text answer and the page language.</li>
+      <li><b>Who receives it:</b> the publisher above, and no one else. Google stores it on the publisher's behalf (see “Where”).</li>
+      <li><b>What:</b> your label name, email, number of artists, distributor(s), your free-text answer, the page language and the sign-up date.</li>
       <li><b>Why:</b> to tell you when we launch and understand your needs. Legal basis: your consent, given when you sign up.</li>
       <li><b>Where:</b> in a Google form (Google Forms), so with Google, including outside the European Union.</li>
       <li><b>How long:</b> until launch, and no more than 12 months after you sign up.</li>
@@ -111,7 +112,9 @@
   <p><a href="index.html">← <span data-l="fr">Retour</span><span data-l="en">Back</span></a></p>
 </main>
 <script>
-  function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;
+  const TITRES = { fr: document.title, en: 'Ledgerline — legal notice and data' };
+  function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;document.title=TITRES[l]||TITRES.fr;
+    document.getElementById('b-fr').setAttribute('aria-pressed', l==='fr');document.getElementById('b-en').setAttribute('aria-pressed', l==='en');
     document.getElementById('b-fr').classList.toggle('actif', l==='fr');document.getElementById('b-en').classList.toggle('actif', l==='en');
     try{localStorage.setItem('ledgerline-langue', l)}catch(e){}}
   (function(){let l='fr';try{l=localStorage.getItem('ledgerline-langue')||(navigator.language||'fr').slice(0,2)}catch(e){}

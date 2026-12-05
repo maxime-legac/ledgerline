@@ -83,15 +83,16 @@
   body:not(.essai) [data-outil],body.essai [data-sans-outil]{display:none !important}
   /* Une langue cachée à la fois ; l'autre garde son affichage normal (bouton, étiquette…). */
   body:not(.en) [data-l="en"],body.en [data-l="fr"]{display:none}
-  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.apercu th.n{white-space:normal}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
   .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
   @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
+  @media (max-width:380px){.apercu{padding:8px}.apercu table{font-size:13px}.apercu th,.apercu td{padding:8px 4px}}
 </style>
 </head>
 <body>
 <header class="barre"><div class="large">
   <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</div>
-  <div class="langues"><button id="b-fr" class="actif" onclick="langue('fr')">FR</button> <button id="b-en" onclick="langue('en')">EN</button></div>
+  <div class="langues" role="group" aria-label="Langue / Language"><button id="b-fr" class="actif" lang="fr" aria-pressed="true" onclick="langue('fr')">FR</button> <button id="b-en" lang="en" aria-pressed="false" onclick="langue('en')">EN</button></div>
 </div></header>
 
 <main>
@@ -200,7 +201,7 @@
     </div>
     <div class="deux">
       <label><span data-l="fr">Nombre d'artistes</span><span data-l="en">Number of artists</span>
-        <select name="artistes"><option>1–3</option><option>4–10</option><option>11–30</option><option>31+</option></select></label>
+        <select name="artistes" required><option value="">—</option><option>1–3</option><option>4–10</option><option>11–30</option><option>31+</option></select></label>
       <label><span data-l="fr">Distributeur(s)</span><span data-l="en">Distributor(s)</span><input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
     </div>
     <label><span data-l="fr">Qu'est-ce qui vous prend le plus de temps aujourd'hui&nbsp;? (facultatif)</span><span data-l="en">What takes you the most time today? (optional)</span><textarea name="douleur" rows="3" maxlength="1000"></textarea></label>
@@ -209,6 +210,8 @@
     <p class="petit" style="margin:0" data-l="en">Your email is only used to tell you when we launch. To stop hearing from us, just reply “STOP”. <a href="mentions-legales.html#donnees">Your data</a></p>
     <div class="retour" id="retour"></div>
   </form>
+  <p class="petit" data-outil data-l="fr">Déjà inscrit&nbsp;? <a class="lien-outil" href="https://ledgerline-royalties.web.app/">Ouvrir l'outil</a></p>
+  <p class="petit" data-outil data-l="en">Already signed up? <a class="lien-outil" href="https://ledgerline-royalties.web.app/">Open the tool</a></p>
 </section>
 
 <section class="large">
@@ -249,9 +252,11 @@
     if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
       const a=document.createElement('a'); a.href=ADRESSE_OUTIL; a.textContent = en?'Open it now →':'L\'ouvrir tout de suite →'; r.append(a);
       setTimeout(()=>{ location.href=ADRESSE_OUTIL; }, 1500); } }
-  if (ADRESSE_OUTIL) document.body.classList.add('essai');
+  if (ADRESSE_OUTIL) { document.body.classList.add('essai'); document.querySelectorAll('a.lien-outil').forEach(a=>{a.href=ADRESSE_OUTIL;}); }
   const CHAMPS_GOOGLE = { label: "entry.878934424", email: "entry.1034104048", artistes: "entry.2114678658", distributeur: "entry.751273285", douleur: "entry.1747616551", langue: "entry.1253502367" };
-  function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;
+  const TITRES = { fr: document.title, en: "Ledgerline — your artists' royalty statements in 5 minutes" };
+  function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;document.title=TITRES[l]||TITRES.fr;
+    document.getElementById('b-fr').setAttribute('aria-pressed', l==='fr');document.getElementById('b-en').setAttribute('aria-pressed', l==='en');
     document.querySelectorAll('img[data-alt-en]').forEach(i=>{i.alt=i.dataset['alt'+(l==='en'?'En':'Fr')];});
     document.getElementById('b-fr').classList.toggle('actif', l==='fr');document.getElementById('b-en').classList.toggle('actif', l==='en');
     try{localStorage.setItem('ledgerline-langue', l)}catch(e){}}
@@ -262,6 +267,8 @@
     const en=document.body.classList.contains('en'), r=document.getElementById('retour');
     const donnees=Object.fromEntries(new FormData(e.target).entries()); donnees.langue=en?'en':'fr'; donnees.date=new Date().toISOString();
     r.style.display='block';
+    // Un seul envoi à la fois : un double clic ne crée pas deux inscriptions.
+    const bouton=e.target.querySelector('button[type="submit"]'); if(bouton.disabled) return; bouton.disabled=true; setTimeout(()=>{bouton.disabled=false;}, 4000);
     if(!ADRESSE_FORMULAIRE){ r.textContent = en ? 'Thanks! (Preview: sign-ups are not connected yet.)' : 'Merci\u00a0! (Aperçu\u00a0: les inscriptions ne sont pas encore reliées.)'; return; }
     if(ADRESSE_FORMULAIRE.includes('docs.google.com/forms')){
       const corps=new URLSearchParams();
