@@ -80,7 +80,7 @@
   footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
   footer a{color:var(--doux)}
   .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  body:not(.outil) [data-outil],body.outil [data-sans-outil]{display:none !important}
+  body:not(.essai) [data-outil],body.essai [data-sans-outil]{display:none !important}
   /* Une langue cachée à la fois ; l'autre garde son affichage normal (bouton, étiquette…). */
   body:not(.en) [data-l="en"],body.en [data-l="fr"]{display:none}
   @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
@@ -249,7 +249,7 @@
     if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
       const a=document.createElement('a'); a.href=ADRESSE_OUTIL; a.textContent = en?'Open it now →':'L\'ouvrir tout de suite →'; r.append(a);
       setTimeout(()=>{ location.href=ADRESSE_OUTIL; }, 1500); } }
-  if (ADRESSE_OUTIL) document.body.classList.add('outil');
+  if (ADRESSE_OUTIL) document.body.classList.add('essai');
   const CHAMPS_GOOGLE = { label: "entry.878934424", email: "entry.1034104048", artistes: "entry.2114678658", distributeur: "entry.751273285", douleur: "entry.1747616551", langue: "entry.1253502367" };
   function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;
     document.querySelectorAll('img[data-alt-en]').forEach(i=>{i.alt=i.dataset['alt'+(l==='en'?'En':'Fr')];});
