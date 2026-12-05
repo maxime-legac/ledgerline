@@ -210,8 +210,8 @@
     <p class="petit" style="margin:0" data-l="en">Your email is only used to tell you when we launch. To stop hearing from us, just reply “STOP”. <a href="mentions-legales.html#donnees">Your data</a></p>
     <div class="retour" id="retour"></div>
   </form>
-  <p class="petit" data-outil data-l="fr">Déjà inscrit&nbsp;? <a class="lien-outil" href="https://ledgerline-royalties.web.app/">Ouvrir l'outil</a></p>
-  <p class="petit" data-outil data-l="en">Already signed up? <a class="lien-outil" href="https://ledgerline-royalties.web.app/">Open the tool</a></p>
+  <p class="petit" data-outil data-l="fr">Déjà inscrit&nbsp;? <a class="lien-outil" href="https://app.ledgerlineroyalties.com/">Ouvrir l'outil</a></p>
+  <p class="petit" data-outil data-l="en">Already signed up? <a class="lien-outil" href="https://app.ledgerlineroyalties.com/">Open the tool</a></p>
 </section>
 
 <section class="large">
@@ -246,7 +246,7 @@
   // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
   const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSeTbUJzXqpJbWKXTUnd4kjHnZZ7AuFkZY9f5TIA8TbKjexY3g/formResponse";
   // Idée 6 : adresse de l'outil en ligne, montrée juste après l'inscription ; vide = pas encore en ligne.
-  const ADRESSE_OUTIL = "https://ledgerline-royalties.web.app/";
+  const ADRESSE_OUTIL = "https://app.ledgerlineroyalties.com/";
   // Après l'inscription, l'outil s'ouvre tout seul dans l'onglet (le lien reste là si l'ouverture tarde).
   function merci(r,en){ r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.';
     if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
