@@ -28,9 +28,8 @@
   ul{padding-left:20px}
   li{margin:6px 0}
   mark{background:#3a2f00;color:#ffd75e;padding:0 4px;border-radius:4px}
-  [data-l="en"]{display:none}
-  body.en [data-l="fr"]{display:none}
-  body.en [data-l="en"]{display:revert}
+  /* Une langue cachée à la fois ; l'autre garde son affichage normal (bouton, étiquette…). */
+  body:not(.en) [data-l="en"],body.en [data-l="fr"]{display:none}
   @media (max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
 </style>
 </head>
@@ -43,21 +42,22 @@
   <h1><span data-l="fr">Mentions légales et données</span><span data-l="en">Legal notice and data</span></h1>
 
   <section>
-    <h2><span data-l="fr">Éditeur du site</span><span data-l="en">Publisher</span></h2>
+    <h2><span data-l="fr">Éditeur du site</span><span data-l="en">Website publisher</span></h2>
     <dl>
       <dt data-l="fr">Éditeur</dt><dt data-l="en">Publisher</dt>
       <dd>Maxime Le Gac, <span data-l="fr">entrepreneur individuel (EI)</span><span data-l="en">sole trader (EI, France)</span></dd>
       <dt data-l="fr">Adresse</dt><dt data-l="en">Address</dt><dd>1 Bongoat Bihan, 22200 Squiffiec, France</dd>
       <dt>SIRET</dt><dd>885 090 936 00042</dd>
-      <dt>E-mail</dt><dd><a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></dd>
+      <dt data-l="fr">E-mail</dt><dt data-l="en">Email</dt><dd><a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></dd>
       <dt data-l="fr">Téléphone</dt><dt data-l="en">Phone</dt><dd><a href="tel:+33781773779"><span data-l="fr">07&nbsp;81&nbsp;77&nbsp;37&nbsp;79</span><span data-l="en">+33&nbsp;7&nbsp;81&nbsp;77&nbsp;37&nbsp;79</span></a></dd>
       <dt data-l="fr">Directeur de la publication</dt><dt data-l="en">Publication director</dt><dd>Maxime Le Gac</dd>
     </dl>
-    <h2><span data-l="fr">Hébergeur</span><span data-l="en">Host</span></h2>
+    <h2><span data-l="fr">Hébergeurs</span><span data-l="en">Hosting providers</span></h2>
     <dl>
-      <dt data-l="fr">Nom</dt><dt data-l="en">Name</dt><dd>GitHub, Inc. (GitHub Pages)</dd>
-      <dt data-l="fr">Adresse</dt><dt data-l="en">Address</dt><dd>88 Colin P. Kelly Jr. St., San Francisco, CA 94107, <span data-l="fr">États-Unis</span><span data-l="en">United States</span></dd>
-      <dt data-l="fr">Téléphone</dt><dt data-l="en">Phone</dt><dd><a href="tel:+18774484820">+1&nbsp;(877)&nbsp;448-4820</a></dd>
+      <dt data-l="fr">Le site</dt><dt data-l="en">This website</dt>
+      <dd>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, <span data-l="fr">États-Unis</span><span data-l="en">United States</span><br><span data-l="fr">Téléphone&nbsp;:</span><span data-l="en">Phone:</span> <a href="tel:+18774484820">+1&nbsp;(877)&nbsp;448-4820</a></dd>
+      <dt data-l="fr">L'outil</dt><dt data-l="en">The tool</dt>
+      <dd>Google LLC (Firebase Hosting), 1600 Amphitheatre Parkway, Mountain View, CA 94043, <span data-l="fr">États-Unis</span><span data-l="en">United States</span><br><span data-l="fr">Téléphone&nbsp;:</span><span data-l="en">Phone:</span> <a href="tel:+16502530000">+1&nbsp;650-253-0000</a><br><span data-l="fr">Adresse de l'outil&nbsp;:</span><span data-l="en">Tool address:</span> <a href="https://ledgerline-royalties.web.app/">ledgerline-royalties.web.app</a></dd>
     </dl>
   </section>
 
@@ -82,6 +82,32 @@
       <li><b>Cookies:</b> none. Only your language choice is kept in your browser.</li>
     </ul>
   </section>
+
+  <section id="outil">
+    <h2><span data-l="fr">L'outil et vos fichiers</span><span data-l="en">The tool and your files</span></h2>
+    <ul data-l="fr">
+      <li><b>Vos fichiers de ventes&nbsp;:</b> ils ne quittent pas votre ordinateur. L'outil les lit et fait tous les calculs dans votre navigateur&nbsp;; rien n'est envoyé à Ledgerline ni à l'hébergeur.</li>
+      <li><b>Vos réglages&nbsp;:</b> le nom du label, les parts, avances et e-mails des artistes, les colonnes choisies et l'historique des relevés sont gardés dans votre navigateur, sur cet ordinateur seulement. Le bouton «&nbsp;Tout effacer&nbsp;» de l'outil les supprime.</li>
+      <li><b>Cookies&nbsp;:</b> aucun.</li>
+    </ul>
+    <ul data-l="en">
+      <li><b>Your sales files:</b> they never leave your computer. The tool reads them and does every calculation in your browser; nothing is sent to Ledgerline or to the host.</li>
+      <li><b>Your settings:</b> your label name, artists' shares, advances and emails, the columns you picked and the statement history are kept in your browser, on this computer only. The tool's “Tout effacer” (clear all) button deletes them.</li>
+      <li><b>Cookies:</b> none.</li>
+    </ul>
+  </section>
+
+  <section id="statistiques">
+    <h2><span data-l="fr">Statistiques de visite et journaux</span><span data-l="en">Visit statistics and logs</span></h2>
+    <ul data-l="fr">
+      <li><b>Statistiques&nbsp;:</b> le site et l'outil comptent les visites avec <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, sans cookie et sans rien enregistrer dans votre navigateur. Votre adresse IP n'est pas conservée&nbsp;: seuls des totaux par jour sont gardés (pages vues, site d'où vous venez, navigateur, système, taille d'écran, pays), sans aucun moyen de remonter jusqu'à vous.</li>
+      <li><b>Journaux des hébergeurs&nbsp;:</b> comme pour tout site, GitHub (le site) et Google (l'outil) enregistrent l'adresse IP des visiteurs, notamment pour la sécurité&nbsp;; Google la garde quelques mois.</li>
+    </ul>
+    <ul data-l="en">
+      <li><b>Statistics:</b> the site and the tool count visits with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, with no cookies and nothing stored in your browser. Your IP address is not kept: only daily totals are stored (pages viewed, referring site, browser, system, screen size, country), with no way to trace them back to you.</li>
+      <li><b>Hosting logs:</b> as with any website, GitHub (this site) and Google (the tool) log visitors' IP addresses, notably for security; Google keeps them for a few months.</li>
+    </ul>
+  </section>
   <p><a href="index.html">← <span data-l="fr">Retour</span><span data-l="en">Back</span></a></p>
 </main>
 <script>
@@ -91,5 +117,6 @@
   (function(){let l='fr';try{l=localStorage.getItem('ledgerline-langue')||(navigator.language||'fr').slice(0,2)}catch(e){}
     if(l!=='fr')langue('en')})();
 </script>
+<script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

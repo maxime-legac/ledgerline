@@ -39,7 +39,7 @@
   h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
   h1 em{font-style:normal;color:var(--accent)}
   .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
-  .bouton{display:inline-block;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
+  .bouton{display:inline-block;font-family:inherit;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
   .bouton:hover{filter:brightness(1.08)}
   .petit{font-size:14px;color:var(--doux);margin-top:14px}
   .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
@@ -81,10 +81,9 @@
   footer a{color:var(--doux)}
   .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   body:not(.outil) [data-outil],body.outil [data-sans-outil]{display:none !important}
-  [data-l="en"]{display:none}
-  body.en [data-l="fr"]{display:none}
-  body.en [data-l="en"]{display:revert}
-  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
+  /* Une langue cachée à la fois ; l'autre garde son affichage normal (bouton, étiquette…). */
+  body:not(.en) [data-l="en"],body.en [data-l="fr"]{display:none}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
   .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
   @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
 </style>
@@ -110,11 +109,11 @@
 
   <div class="apercu">
     <table>
-      <thead><tr><th scope="col" data-l="fr">Artiste</th><th scope="col" data-l="en">Artist</th><th scope="col" class="n net" data-l="fr">Ventes nettes</th><th scope="col" class="n net" data-l="en">Net sales</th><th scope="col" class="n droits" data-l="fr">Droits</th><th scope="col" class="n droits" data-l="en">Royalties</th><th scope="col" class="n" data-l="fr">Avance déduite</th><th scope="col" class="n" data-l="en">Recouped</th><th scope="col" class="n" data-l="fr">À payer</th><th scope="col" class="n" data-l="en">Payable</th><th scope="col"><span class="cache" data-l="fr">Relevé</span><span class="cache" data-l="en">Statement</span></th></tr></thead>
+      <thead><tr><th scope="col"><span data-l="fr">Artiste</span><span data-l="en">Artist</span></th><th scope="col" class="n net"><span data-l="fr">Ventes nettes</span><span data-l="en">Net sales</span></th><th scope="col" class="n droits"><span data-l="fr">Droits</span><span data-l="en">Royalties</span></th><th scope="col" class="n"><span data-l="fr">Avance déduite</span><span data-l="en">Recouped</span></th><th scope="col" class="n"><span data-l="fr">À payer</span><span data-l="en">Payable</span></th><th scope="col"><span class="cache" data-l="fr">Relevé</span><span class="cache" data-l="en">Statement</span></th></tr></thead>
       <tbody>
-      <tr><td>Nadia Kross</td><td class="n net"><span data-l="fr">370,35&nbsp;€</span><span data-l="en">€370.35</span></td><td class="n droits"><span data-l="fr">174,55&nbsp;€</span><span data-l="en">€174.55</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td class="n"><span data-l="fr">174,55&nbsp;€</span><span data-l="en">€174.55</span></td><td><a class="pdf" href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Nadia Kross</span><span class="cache" data-l="en">: Nadia Kross’s statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Ølm</td><td class="n net"><span data-l="fr">602,65&nbsp;€</span><span data-l="en">€602.65</span></td><td class="n droits"><span data-l="fr">290,70&nbsp;€</span><span data-l="en">€290.70</span></td><td class="n"><span data-l="fr">−290,70&nbsp;€</span><span data-l="en">−€290.70</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td><a class="pdf" href="releve-exemple-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Ølm</span><span class="cache" data-l="en">: Ølm’s statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Verso Dub</td><td class="n net"><span data-l="fr">55,50&nbsp;€</span><span data-l="en">€55.50</span></td><td class="n droits"><span data-l="fr">33,30&nbsp;€</span><span data-l="en">€33.30</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td class="n"><span data-l="fr">33,30&nbsp;€</span><span data-l="en">€33.30</span></td><td><a class="pdf" href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Verso Dub</span><span class="cache" data-l="en">: Verso Dub’s statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Nadia Kross</td><td class="n net"><span data-l="fr">370,35&nbsp;€</span><span data-l="en">€370.35</span></td><td class="n droits"><span data-l="fr">174,55&nbsp;€</span><span data-l="en">€174.55</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td class="n"><span data-l="fr">174,55&nbsp;€</span><span data-l="en">€174.55</span></td><td><a class="pdf" href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Nadia Kross</span><span class="cache" data-l="en">: Nadia Kross's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Ølm</td><td class="n net"><span data-l="fr">602,65&nbsp;€</span><span data-l="en">€602.65</span></td><td class="n droits"><span data-l="fr">290,70&nbsp;€</span><span data-l="en">€290.70</span></td><td class="n"><span data-l="fr">−290,70&nbsp;€</span><span data-l="en">−€290.70</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td><a class="pdf" href="releve-exemple-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Ølm</span><span class="cache" data-l="en">: Ølm's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Verso Dub</td><td class="n net"><span data-l="fr">55,50&nbsp;€</span><span data-l="en">€55.50</span></td><td class="n droits"><span data-l="fr">33,30&nbsp;€</span><span data-l="en">€33.30</span></td><td class="n"><span data-l="fr">0,00&nbsp;€</span><span data-l="en">€0.00</span></td><td class="n"><span data-l="fr">33,30&nbsp;€</span><span data-l="en">€33.30</span></td><td><a class="pdf" href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache" data-l="fr">&nbsp;: relevé de Verso Dub</span><span class="cache" data-l="en">: Verso Dub's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
       </tbody>
     </table>
   </div>
@@ -149,7 +148,7 @@
   <p class="intro" data-l="fr">L'écran du résultat avec l'exemple fourni dans l'outil&nbsp;: la part de chaque artiste, l'avance déduite, et le relevé prêt à imprimer en PDF.</p>
   <p class="intro" data-l="en">The results screen with the example that comes with the tool: each artist's share, the recouped advance, and the statement ready to print as a PDF.</p>
   <figure class="outil">
-    <img src="outil.webp" width="2300" height="2537" loading="lazy" alt="Écran de résultat de Ledgerline&nbsp;: trois artistes, leurs droits, l'avance déduite et le relevé de droits d'Ølm.">
+    <img src="outil.webp" width="2300" height="2537" loading="lazy" alt="Écran de résultat de Ledgerline&nbsp;: trois artistes, leurs droits, l'avance déduite et le relevé de droits d'Ølm." data-alt-fr="Écran de résultat de Ledgerline&nbsp;: trois artistes, leurs droits, l'avance déduite et le relevé de droits d'Ølm." data-alt-en="Ledgerline results screen: three artists, their royalties, the recouped advance and Ølm's royalty statement.">
     <figcaption><span data-l="fr">Chiffres d'exemple. Les trois relevés en PDF&nbsp;: <a href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</span><span data-l="en">Sample figures (interface in French for now). The three PDF statements: <a href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</span></figcaption>
   </figure>
 </section>
@@ -193,7 +192,7 @@
   <h2 data-l="fr"><span data-sans-outil>Rejoindre la liste d'attente</span><span data-outil>Essayer Ledgerline</span></h2>
   <h2 data-l="en"><span data-sans-outil>Join the waitlist</span><span data-outil>Try Ledgerline</span></h2>
   <p class="intro" data-l="fr"><span data-outil>Juste après l'inscription, l'outil d'essai s'ouvre&nbsp;: vous pouvez l'utiliser tout de suite avec vos propres fichiers. </span>On vous écrit à l'ouverture de la version complète. Les 50 premiers labels inscrits auront 3 mois offerts.</p>
-  <p class="intro" data-l="en"><span data-outil>Right after you sign up, the trial tool opens: you can use it straight away with your own files. </span>We'll email you when the full version launches. The first 50 labels to sign up get 3 months free.</p>
+  <p class="intro" data-l="en"><span data-outil>Right after you sign up, the trial tool opens: you can use it straight away with your own files (its interface is in French for now, but it can issue statements in English). </span>We'll email you when the full version launches. The first 50 labels to sign up get 3 months free.</p>
   <form id="formulaire">
     <div class="deux">
       <label><span data-l="fr">Nom du label</span><span data-l="en">Label name</span><input name="label" required maxlength="120"></label>
@@ -201,7 +200,7 @@
     </div>
     <div class="deux">
       <label><span data-l="fr">Nombre d'artistes</span><span data-l="en">Number of artists</span>
-        <select name="artistes"><option>1–3</option><option>4–10</option><option>11–30</option><option>30+</option></select></label>
+        <select name="artistes"><option>1–3</option><option>4–10</option><option>11–30</option><option>31+</option></select></label>
       <label><span data-l="fr">Distributeur(s)</span><span data-l="en">Distributor(s)</span><input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
     </div>
     <label><span data-l="fr">Qu'est-ce qui vous prend le plus de temps aujourd'hui&nbsp;? (facultatif)</span><span data-l="en">What takes you the most time today? (optional)</span><textarea name="douleur" rows="3" maxlength="1000"></textarea></label>
@@ -244,12 +243,16 @@
   // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
   const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSeTbUJzXqpJbWKXTUnd4kjHnZZ7AuFkZY9f5TIA8TbKjexY3g/formResponse";
   // Idée 6 : adresse de l'outil en ligne, montrée juste après l'inscription ; vide = pas encore en ligne.
-  const ADRESSE_OUTIL = "";
+  const ADRESSE_OUTIL = "https://ledgerline-royalties.web.app/";
+  // Après l'inscription, l'outil s'ouvre tout seul dans l'onglet (le lien reste là si l'ouverture tarde).
   function merci(r,en){ r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.';
-    if(ADRESSE_OUTIL){ const a=document.createElement('a'); a.href=ADRESSE_OUTIL; a.textContent = en?'Try the tool now →':'Essayer l\'outil tout de suite →'; r.append(' ', a); } }
+    if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
+      const a=document.createElement('a'); a.href=ADRESSE_OUTIL; a.textContent = en?'Open it now →':'L\'ouvrir tout de suite →'; r.append(a);
+      setTimeout(()=>{ location.href=ADRESSE_OUTIL; }, 1500); } }
   if (ADRESSE_OUTIL) document.body.classList.add('outil');
   const CHAMPS_GOOGLE = { label: "entry.878934424", email: "entry.1034104048", artistes: "entry.2114678658", distributeur: "entry.751273285", douleur: "entry.1747616551", langue: "entry.1253502367" };
   function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;
+    document.querySelectorAll('img[data-alt-en]').forEach(i=>{i.alt=i.dataset['alt'+(l==='en'?'En':'Fr')];});
     document.getElementById('b-fr').classList.toggle('actif', l==='fr');document.getElementById('b-en').classList.toggle('actif', l==='en');
     try{localStorage.setItem('ledgerline-langue', l)}catch(e){}}
   (function(){let l='fr';try{l=localStorage.getItem('ledgerline-langue')||(navigator.language||'fr').slice(0,2)}catch(e){}
@@ -274,5 +277,6 @@
     }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
   });
 </script>
+<script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
