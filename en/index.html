@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledgerline — your artists' royalty statements in 5 minutes</title>
+<meta name="description" content="For electronic music labels: drop in the sales reports from your distributor and Bandcamp, and Ledgerline prepares each artist's PDF royalty statement.">
+<link rel="canonical" href="https://ledgerlineroyalties.com/en/">
+<link rel="alternate" hreflang="fr" href="https://ledgerlineroyalties.com/">
+<link rel="alternate" hreflang="en" href="https://ledgerlineroyalties.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://ledgerlineroyalties.com/en/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledgerline">
+<meta property="og:title" content="Ledgerline — your artists' royalty statements in 5 minutes">
+<meta property="og:description" content="For electronic music labels: drop in the sales reports from your distributor and Bandcamp, and Ledgerline prepares each artist's PDF statement.">
+<meta property="og:url" content="https://ledgerlineroyalties.com/en/">
+<meta property="og:image" content="https://ledgerlineroyalties.com/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ledgerline: your artist statements in 5 minutes, not a whole weekend.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;font-size:17px}
+  a{color:var(--accent)}
+  .large{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.barre{position:sticky;top:0;z-index:5;background:rgba(13,14,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  header.barre .large{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:20px;display:flex;align-items:center;gap:10px}
+  .logo svg{width:30px;height:30px;flex:none}
+  .langues a{display:inline-block;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;font-size:14px;line-height:1.5;text-decoration:none}
+  .langues a.actif{color:var(--accent);border-color:var(--accent)}
+  /* Le bouton « Essayer » reste dans la barre du haut : la suite est toujours à un clic. */
+  .droite{display:flex;align-items:center;gap:12px}
+  .cta{background:var(--accent);color:#0d0e12;font-weight:700;font-size:14px;padding:7px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+  .cta:hover{filter:brightness(1.08)}
+  @media (max-width:420px){header.barre .large{padding:0 14px}.logo{font-size:17px;gap:8px}.logo svg{width:24px;height:24px}.droite{gap:8px}.langues a{padding:3px 7px;font-size:13px}.cta{padding:6px 10px;font-size:13px}}
+  .hero{padding:88px 24px 56px;text-align:center}
+  .etiquette{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(198,255,61,.35);padding:4px 12px;border-radius:99px;margin-bottom:22px}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
+  .bouton{display:inline-block;font-family:inherit;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
+  .bouton:hover{filter:brightness(1.08)}
+  .petit{font-size:14px;color:var(--doux);margin-top:14px}
+  .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .apercu table{width:100%;border-collapse:collapse;font-size:15px}
+  .apercu th,.apercu td{padding:10px 12px;border-bottom:1px solid var(--trait)}
+  .apercu th{color:var(--doux);font-weight:600;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+  .apercu td.n,.apercu th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .apercu td:first-child{white-space:nowrap}
+  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:none}
+  .apercu .pdf:hover{text-decoration:underline}
+  .apercu + .petit{margin-top:16px}
+  .outil{margin:0}
+  .outil img{display:block;width:100%;height:auto;border-radius:var(--rayon);border:1px solid var(--trait);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .outil figcaption{color:var(--doux);font-size:15px;margin-top:14px}
+  section.large{padding-top:clamp(52px,8vw,80px)}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+  .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
+  .carte b.num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:rgba(124,92,255,.18);color:#b9a9ff;margin-bottom:14px}
+  .carte h3{font-size:19px;margin-bottom:8px}
+  .carte p{color:var(--doux);font-size:16px}
+  .prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px}
+  .prix .carte .montant{font-size:40px;font-weight:800;margin:6px 0 2px}
+  .prix .carte.mise{border-color:var(--accent)}
+  .prix ul{list-style:none;margin-top:14px}
+  .prix li{padding:5px 0;color:var(--doux)}
+  .prix li::before{content:"✓  ";color:var(--accent)}
+  form{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:28px;max-width:640px;display:grid;gap:16px}
+  label{font-size:15px;color:var(--doux);display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;background:var(--fond);color:var(--texte);border:1px solid var(--trait);border-radius:10px;padding:12px 14px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .retour{padding:14px;border-radius:10px;background:rgba(198,255,61,.1);color:var(--accent);display:none}
+  details{border-bottom:1px solid var(--trait);padding:18px 0;max-width:760px}
+  summary{cursor:pointer;font-weight:600;font-size:18px}
+  details p{color:var(--doux);margin-top:10px}
+  footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
+  footer a{color:var(--doux)}
+  .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.apercu th.n{white-space:normal}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
+  .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
+  @media (max-width:380px){.apercu{padding:8px}.apercu table{font-size:13px}.apercu th,.apercu td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header class="barre"><div class="large">
+  <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</div>
+  <div class="droite">
+    <div class="langues" role="group" aria-label="Langue / Language"><a lang="fr" hreflang="fr" href="../">FR</a> <a class="actif" lang="en" aria-current="true" href="./">EN</a></div>
+    <a class="cta" href="#liste">Try it</a>
+  </div>
+</div></header>
+
+<main>
+<div class="hero large">
+  <span class="etiquette">For electronic music labels</span>
+  <h1>Your artist statements in <em>5&nbsp;minutes</em>, not a whole weekend.</h1>
+  <p class="sous">Drop in the sales reports from your distributor and Bandcamp. Ledgerline works out each artist's share, recoups advances and costs, and prepares their PDF statement. Your sales files are never uploaded to a server.</p>
+  <a class="bouton" href="#liste">Try the tool for free</a>
+  <p class="petit">Sign up in 30 seconds, then the tool opens. First 50 labels on the list: 3 months free at launch.</p>
+
+  <div class="apercu">
+    <table>
+      <thead><tr><th scope="col">Artist</th><th scope="col" class="n net">Net sales</th><th scope="col" class="n droits">Royalties</th><th scope="col" class="n">Recouped</th><th scope="col" class="n">Payable</th><th scope="col"><span class="cache">Statement</span></th></tr></thead>
+      <tbody>
+      <tr><td>Nadia Kross</td><td class="n net">€370.35</td><td class="n droits">€174.55</td><td class="n">€0.00</td><td class="n">€174.55</td><td><a class="pdf" href="../releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Nadia Kross's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Ølm</td><td class="n net">€602.65</td><td class="n droits">€290.70</td><td class="n">−€290.70</td><td class="n">€0.00</td><td><a class="pdf" href="../releve-exemple-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Ølm's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Verso Dub</td><td class="n net">€55.50</td><td class="n droits">€33.30</td><td class="n">€0.00</td><td class="n">€33.30</td><td><a class="pdf" href="../releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Verso Dub's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="petit">Sample figures. Click “PDF” to open a real statement made by the tool.</p>
+</div>
+
+<section class="large">
+  <h2>Three steps, done</h2>
+  <p class="intro">No more rebuilding the spreadsheet every quarter, copy-pasting between tabs, or artists waiting for their statement.</p>
+  <div class="grille">
+    <div class="carte"><b class="num">1</b>
+      <h3>Drop your files</h3>
+      <p>CSV reports from your distributor, Bandcamp, your vinyl sales. Columns are detected automatically.</p></div>
+    <div class="carte"><b class="num">2</b>
+      <h3>Set the splits</h3>
+      <p>50% for one, 60% for another, a remix split two ways: set it once, it's remembered.</p></div>
+    <div class="carte"><b class="num">3</b>
+      <h3>Send the statements</h3>
+      <p>One clear PDF per artist, track by track and store by store, with the amount to pay.</p></div>
+  </div>
+</section>
+
+<section class="large">
+  <h2>The tool itself</h2>
+  <p class="intro">The results screen with the example that comes with the tool: each artist's share, the recouped advance, and the statement ready to print as a PDF.</p>
+  <figure class="outil">
+    <img src="../outil.webp" srcset="../outil-1150.webp 1150w, ../outil.webp 2300w" sizes="(max-width: 1080px) calc(100vw - 48px), 1032px" width="2300" height="2920" loading="lazy" alt="Ledgerline at step 3, “Statements”: three artists, their royalties, the recouped advance and Ølm's royalty statement.">
+    <figcaption>Sample figures (interface in French for now). The three PDF statements: <a href="../releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="../releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="../releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</figcaption>
+  </figure>
+</section>
+
+<section class="large">
+  <h2>Built for electronic labels</h2>
+  <div class="grille quatre">
+    <div class="carte"><h3>Advances and costs</h3>
+      <p>Advances, mastering, pressing: recouped from the artist's share before any payout, and carried over between statements.</p></div>
+    <div class="carte"><h3>Remixes and various-artists EPs</h3>
+      <p>A remix split between the original artist and the remixer, a four-artist EP: each track gets its own splits.</p></div>
+    <div class="carte"><h3>Your files stay with you</h3>
+      <p>Everything is computed in your browser. No sales file is uploaded to a server.</p></div>
+    <div class="carte"><h3>Nothing to install</h3>
+      <p>Just a web page, nothing to install. No demo to book, no sales call. Statements in English or French.</p></div>
+  </div>
+</section>
+
+<section class="large">
+  <h2>Planned pricing</h2>
+  <div class="prix">
+    <div class="carte"><h3>Small label</h3>
+      <div class="montant">€0</div>
+      <p>up to 3 artists</p>
+      <ul><li>Unlimited PDF statements</li><li>Advances and costs</li></ul></div>
+    <div class="carte mise"><h3>Label</h3>
+      <div class="montant">€9 <small style="font-size:16px;color:var(--doux)">/ month</small></div>
+      <p>unlimited artists</p>
+      <ul><li>Everything in the free plan</li><li>Email statements to artists</li><li>Statement history</li></ul></div>
+  </div>
+</section>
+
+<section class="large" id="liste">
+  <h2>Try Ledgerline</h2>
+  <p class="intro">Right after you sign up, the trial tool opens: you can use it straight away with your own files (its interface is in French for now, but it can issue statements in English). We'll email you when the full version launches. The first 50 labels to sign up get 3 months free.</p>
+  <form id="formulaire">
+    <div class="deux">
+      <label>Label name<input name="label" required maxlength="120"></label>
+      <label>Email<input name="email" type="email" required maxlength="160"></label>
+    </div>
+    <div class="deux">
+      <label>Number of artists
+        <select name="artistes" required><option value="">—</option><option>1–3</option><option>4–10</option><option>11–30</option><option>31+</option></select></label>
+      <label>Distributor(s)<input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
+    </div>
+    <label>What takes you the most time today? (optional)<textarea name="douleur" rows="3" maxlength="1000"></textarea></label>
+    <button class="bouton" type="submit">Sign up and try the tool</button>
+    <p class="petit" style="margin:0">Your email is only used to tell you when we launch. To stop hearing from us, just reply “STOP”. <a href="mentions-legales.html#donnees">Your data</a></p>
+    <div class="retour" id="retour"></div>
+  </form>
+  <p class="petit">Already signed up? <a class="lien-outil" href="https://app.ledgerlineroyalties.com/">Open the tool</a></p>
+</section>
+
+<section class="large">
+  <h2>Questions</h2>
+  <details><summary>Which distributors?</summary>
+    <p>Any that lets you download your sales as a CSV or TSV file, like Bandcamp or DistroKid. An Excel file (.xlsx)? Save it as CSV from Excel first. If a column isn't detected, you pick it once and it's remembered.</p></details>
+  <details><summary>Where does my data go?</summary>
+    <p>Your sales files never leave your computer: the maths runs in your browser and your settings stay with you.</p></details>
+  <details><summary>My distributor isn't recognised?</summary>
+    <p>Pick the columns once, by hand: it's remembered. You can also send us a sample file (with fake numbers if you prefer) at <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>: we'll add it so it's recognised automatically.</p></details>
+  <details><summary>Is the trial free?</summary>
+    <p>Yes, completely: no card, no commitment. The prices above will apply when the full version launches, and we'll tell you beforehand.</p></details>
+  <details><summary>Multiple currencies?</summary>
+    <p>Yes: each file keeps its currency, and Ledgerline converts to your statement currency at the rate you set.</p></details>
+  <details><summary>Who is behind Ledgerline?</summary>
+    <p>Maxime Le Gac, a sole trader based in France. Ledgerline is an independent tool built for small labels. Any questions? Write to <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>.</p></details>
+</section>
+</main>
+
+<footer><div class="large">
+  <p>Ledgerline · made in France by Maxime Le Gac · <a href="mentions-legales.html" id="mentions">Legal notice and data</a> · <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></p>
+</div></footer>
+
+<script>
+  // Réception des inscriptions (voir NOTES.md) : vide = aperçu. Google Forms : l'adresse « …/formResponse » du
+  // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
+  const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSeTbUJzXqpJbWKXTUnd4kjHnZZ7AuFkZY9f5TIA8TbKjexY3g/formResponse";
+  // Idée 6 : adresse de l'outil en ligne, montrée juste après l'inscription ; vide = pas encore en ligne.
+  const ADRESSE_OUTIL = "https://app.ledgerlineroyalties.com/";
+  // Après l'inscription, l'outil s'ouvre tout seul dans l'onglet (le lien reste là si l'ouverture tarde).
+  function merci(r,en){ r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.';
+    if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
+      const a=document.createElement('a'); a.href=ADRESSE_OUTIL; a.textContent = en?'Open it now →':'L\'ouvrir tout de suite →'; r.append(a);
+      setTimeout(()=>{ location.href=ADRESSE_OUTIL; }, 1500); } }
+  const CHAMPS_GOOGLE = { label: "entry.878934424", email: "entry.1034104048", artistes: "entry.2114678658", distributeur: "entry.751273285", douleur: "entry.1747616551", langue: "entry.1253502367" };
+  document.getElementById('formulaire').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const en=document.documentElement.lang==='en', r=document.getElementById('retour');
+    const donnees=Object.fromEntries(new FormData(e.target).entries()); donnees.langue=en?'en':'fr'; donnees.date=new Date().toISOString();
+    r.style.display='block';
+    // Un seul envoi à la fois : un double clic ne crée pas deux inscriptions.
+    const bouton=e.target.querySelector('button[type="submit"]'); if(bouton.disabled) return; bouton.disabled=true; setTimeout(()=>{bouton.disabled=false;}, 4000);
+    if(!ADRESSE_FORMULAIRE){ r.textContent = en ? 'Thanks! (Preview: sign-ups are not connected yet.)' : 'Merci\u00a0! (Aperçu\u00a0: les inscriptions ne sont pas encore reliées.)'; return; }
+    if(ADRESSE_FORMULAIRE.includes('docs.google.com/forms')){
+      const corps=new URLSearchParams();
+      for(const [cle,entree] of Object.entries(CHAMPS_GOOGLE)) if(entree && donnees[cle]!=null) corps.append(entree, donnees[cle]);
+      try{ await fetch(ADRESSE_FORMULAIRE,{method:'POST',mode:'no-cors',body:corps});
+        merci(r,en); e.target.reset();
+      }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
+      return;
+    }
+    try{ const rep=await fetch(ADRESSE_FORMULAIRE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(donnees)});
+      if(rep.ok) merci(r,en); else r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.';
+      if(rep.ok) e.target.reset();
+    }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
+  });
+</script>
+<script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

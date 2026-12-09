@@ -17,8 +17,8 @@
   header{display:flex;justify-content:space-between;align-items:center;max-width:820px;margin:0 auto;padding:18px 22px}
   .logo{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;color:var(--texte);text-decoration:none}
   .logo svg{width:28px;height:28px;flex:none}
-  .langues button{background:none;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
-  .langues button.actif{color:var(--accent);border-color:var(--accent)}
+  .langues a{display:inline-block;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;font-size:14px;line-height:1.5;text-decoration:none}
+  .langues a.actif{color:var(--accent);border-color:var(--accent)}
   main{max-width:820px;margin:0 auto;padding:10px 22px 60px}
   h1{font-size:30px;margin:18px 0 8px}
   h2{font-size:20px;margin:34px 0 10px}
@@ -29,98 +29,69 @@
   ul{padding-left:20px}
   li{margin:6px 0}
   mark{background:#3a2f00;color:#ffd75e;padding:0 4px;border-radius:4px}
-  /* Une langue cachée à la fois ; l'autre garde son affichage normal (bouton, étiquette…). */
-  body:not(.en) [data-l="en"],body.en [data-l="fr"]{display:none}
   @media (max-width:600px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
 </style>
 </head>
 <body>
 <header>
-  <a class="logo" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</a>
-  <div class="langues" role="group" aria-label="Langue / Language"><button id="b-fr" class="actif" lang="fr" aria-pressed="true" onclick="langue('fr')">FR</button> <button id="b-en" lang="en" aria-pressed="false" onclick="langue('en')">EN</button></div>
+  <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</a>
+  <div class="langues" role="group" aria-label="Langue / Language"><a class="actif" lang="fr" aria-current="true" href="mentions-legales.html">FR</a> <a lang="en" hreflang="en" href="en/mentions-legales.html">EN</a></div>
 </header>
 <main>
-  <h1><span data-l="fr">Mentions légales et données</span><span data-l="en">Legal notice and data</span></h1>
+  <h1>Mentions légales et données</h1>
 
   <section>
-    <h2><span data-l="fr">Éditeur du site</span><span data-l="en">Website publisher</span></h2>
+    <h2>Éditeur du site</h2>
     <dl>
-      <dt data-l="fr">Éditeur</dt><dt data-l="en">Publisher</dt>
-      <dd>Maxime Le Gac, <span data-l="fr">entrepreneur individuel (EI)</span><span data-l="en">sole trader (EI, France)</span></dd>
-      <dt data-l="fr">Adresse</dt><dt data-l="en">Address</dt><dd>1 Bongoat Bihan, 22200 Squiffiec, France</dd>
+      <dt>Éditeur</dt>
+      <dd>Maxime Le Gac, entrepreneur individuel (EI)</dd>
+      <dt>Adresse</dt><dd>1 Bongoat Bihan, 22200 Squiffiec, France</dd>
       <dt>SIRET</dt><dd>885 090 936 00042</dd>
-      <dt data-l="fr">Immatriculation</dt><dt data-l="en">Registration</dt><dd><span data-l="fr">Registre national des entreprises (RNE), n°&nbsp;885&nbsp;090&nbsp;936</span><span data-l="en">French National Business Register (RNE), no.&nbsp;885&nbsp;090&nbsp;936</span></dd>
-      <dt data-l="fr">E-mail</dt><dt data-l="en">Email</dt><dd><a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></dd>
-      <dt data-l="fr">Téléphone</dt><dt data-l="en">Phone</dt><dd><a href="tel:+33781773779"><span data-l="fr">07&nbsp;81&nbsp;77&nbsp;37&nbsp;79</span><span data-l="en">+33&nbsp;7&nbsp;81&nbsp;77&nbsp;37&nbsp;79</span></a></dd>
-      <dt data-l="fr">Directeur de la publication</dt><dt data-l="en">Publication director</dt><dd>Maxime Le Gac</dd>
+      <dt>Immatriculation</dt><dd>Registre national des entreprises (RNE), n°&nbsp;885&nbsp;090&nbsp;936</dd>
+      <dt>E-mail</dt><dd><a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a></dd>
+      <dt>Téléphone</dt><dd><a href="tel:+33781773779">07&nbsp;81&nbsp;77&nbsp;37&nbsp;79</a></dd>
+      <dt>Directeur de la publication</dt><dd>Maxime Le Gac</dd>
     </dl>
-    <h2><span data-l="fr">Hébergeurs</span><span data-l="en">Hosting providers</span></h2>
+    <h2>Hébergeurs</h2>
     <dl>
-      <dt data-l="fr">Le site</dt><dt data-l="en">This website</dt>
-      <dd>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, <span data-l="fr">États-Unis</span><span data-l="en">United States</span><br><span data-l="fr">Téléphone&nbsp;:</span><span data-l="en">Phone:</span> <a href="tel:+18774484820">+1&nbsp;(877)&nbsp;448-4820</a></dd>
-      <dt data-l="fr">L'outil</dt><dt data-l="en">The tool</dt>
-      <dd>Google LLC (Firebase Hosting), 1600 Amphitheatre Parkway, Mountain View, CA 94043, <span data-l="fr">États-Unis</span><span data-l="en">United States</span><br><span data-l="fr">Téléphone&nbsp;:</span><span data-l="en">Phone:</span> <a href="tel:+16502530000">+1&nbsp;650-253-0000</a><br><span data-l="fr">Adresse de l'outil&nbsp;:</span><span data-l="en">Tool address:</span> <a href="https://app.ledgerlineroyalties.com/">app.ledgerlineroyalties.com</a></dd>
+      <dt>Le site</dt>
+      <dd>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis<br>Téléphone&nbsp;: <a href="tel:+18774484820">+1&nbsp;(877)&nbsp;448-4820</a></dd>
+      <dt>L'outil</dt>
+      <dd>Google LLC (Firebase Hosting), 1600 Amphitheatre Parkway, Mountain View, CA 94043, États-Unis<br>Téléphone&nbsp;: <a href="tel:+16502530000">+1&nbsp;650-253-0000</a><br>Adresse de l'outil&nbsp;: <a href="https://app.ledgerlineroyalties.com/">app.ledgerlineroyalties.com</a></dd>
     </dl>
   </section>
 
   <section id="donnees">
-    <h2><span data-l="fr">Vos données (liste d'attente)</span><span data-l="en">Your data (waitlist)</span></h2>
-    <ul data-l="fr">
+    <h2>Vos données (liste d'attente)</h2>
+    <ul>
       <li><b>Qui les reçoit&nbsp;:</b> l'éditeur ci-dessus, seul. Google les conserve pour son compte (voir «&nbsp;Où&nbsp;»).</li>
       <li><b>Lesquelles&nbsp;:</b> le nom du label, l'e-mail, le nombre d'artistes, le ou les distributeurs, votre réponse libre, la langue de la page et la date d'inscription.</li>
       <li><b>Pourquoi&nbsp;:</b> vous prévenir de l'ouverture et comprendre vos besoins. Base légale&nbsp;: votre consentement, donné en vous inscrivant.</li>
       <li><b>Où&nbsp;:</b> dans un formulaire Google (Google Forms), donc chez Google, y compris hors de l'Union européenne.</li>
       <li><b>Combien de temps&nbsp;:</b> jusqu'à l'ouverture, et au plus 12 mois après votre inscription.</li>
       <li><b>Vos droits&nbsp;:</b> accès, rectification, effacement, opposition et retrait de votre consentement, à tout moment&nbsp;: écrivez à <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</li>
-      <li><b>Cookies&nbsp;:</b> aucun. Seule la langue choisie est gardée dans votre navigateur.</li>
-    </ul>
-    <ul data-l="en">
-      <li><b>Who receives it:</b> the publisher above, and no one else. Google stores it on the publisher's behalf (see “Where”).</li>
-      <li><b>What:</b> your label name, email, number of artists, distributor(s), your free-text answer, the page language and the sign-up date.</li>
-      <li><b>Why:</b> to tell you when we launch and understand your needs. Legal basis: your consent, given when you sign up.</li>
-      <li><b>Where:</b> in a Google form (Google Forms), so with Google, including outside the European Union.</li>
-      <li><b>How long:</b> until launch, and no more than 12 months after you sign up.</li>
-      <li><b>Your rights:</b> access, correction, deletion, objection and withdrawal of consent at any time: write to <a href="mailto:ledgerline.royalties@gmail.com">ledgerline.royalties@gmail.com</a>. You can also complain to the <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a> (French data protection authority).</li>
-      <li><b>Cookies:</b> none. Only your language choice is kept in your browser.</li>
+      <li><b>Cookies&nbsp;:</b> aucun, et le site n'enregistre rien dans votre navigateur.</li>
     </ul>
   </section>
 
   <section id="outil">
-    <h2><span data-l="fr">L'outil et vos fichiers</span><span data-l="en">The tool and your files</span></h2>
-    <ul data-l="fr">
+    <h2>L'outil et vos fichiers</h2>
+    <ul>
       <li><b>Vos fichiers de ventes&nbsp;:</b> ils ne quittent pas votre ordinateur. L'outil les lit et fait tous les calculs dans votre navigateur&nbsp;; rien n'est envoyé à Ledgerline ni à l'hébergeur.</li>
       <li><b>Vos réglages&nbsp;:</b> le nom du label, les parts, avances et e-mails des artistes, les colonnes choisies et l'historique des relevés sont gardés dans votre navigateur, sur cet ordinateur seulement. Le bouton «&nbsp;Tout effacer&nbsp;» de l'outil les supprime.</li>
       <li><b>Cookies&nbsp;:</b> aucun.</li>
     </ul>
-    <ul data-l="en">
-      <li><b>Your sales files:</b> they never leave your computer. The tool reads them and does every calculation in your browser; nothing is sent to Ledgerline or to the host.</li>
-      <li><b>Your settings:</b> your label name, artists' shares, advances and emails, the columns you picked and the statement history are kept in your browser, on this computer only. The tool's “Tout effacer” (clear all) button deletes them.</li>
-      <li><b>Cookies:</b> none.</li>
-    </ul>
   </section>
 
   <section id="statistiques">
-    <h2><span data-l="fr">Statistiques de visite et journaux</span><span data-l="en">Visit statistics and logs</span></h2>
-    <ul data-l="fr">
+    <h2>Statistiques de visite et journaux</h2>
+    <ul>
       <li><b>Statistiques&nbsp;:</b> le site et l'outil comptent les visites avec <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, sans cookie et sans rien enregistrer dans votre navigateur. Votre adresse IP n'est pas conservée&nbsp;: seuls des totaux par jour sont gardés (pages vues, étapes de l'outil ouvertes et boutons utilisés, jamais rien de vos fichiers&nbsp;; site d'où vous venez, navigateur, système, taille d'écran, pays), sans aucun moyen de remonter jusqu'à vous.</li>
       <li><b>Journaux des hébergeurs&nbsp;:</b> comme pour tout site, GitHub (le site) et Google (l'outil) enregistrent l'adresse IP des visiteurs, notamment pour la sécurité&nbsp;; Google la garde quelques mois.</li>
     </ul>
-    <ul data-l="en">
-      <li><b>Statistics:</b> the site and the tool count visits with <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter</a>, with no cookies and nothing stored in your browser. Your IP address is not kept: only daily totals are stored (pages viewed, tool steps opened and buttons used, never anything from your files; referring site, browser, system, screen size, country), with no way to trace them back to you.</li>
-      <li><b>Hosting logs:</b> as with any website, GitHub (this site) and Google (the tool) log visitors' IP addresses, notably for security; Google keeps them for a few months.</li>
-    </ul>
   </section>
-  <p><a href="index.html">← <span data-l="fr">Retour</span><span data-l="en">Back</span></a></p>
+  <p><a href="./">← Retour</a></p>
 </main>
-<script>
-  const TITRES = { fr: document.title, en: 'Ledgerline — legal notice and data' };
-  function langue(l){document.body.classList.toggle('en', l==='en');document.documentElement.lang=l;document.title=TITRES[l]||TITRES.fr;
-    document.getElementById('b-fr').setAttribute('aria-pressed', l==='fr');document.getElementById('b-en').setAttribute('aria-pressed', l==='en');
-    document.getElementById('b-fr').classList.toggle('actif', l==='fr');document.getElementById('b-en').classList.toggle('actif', l==='en');
-    try{localStorage.setItem('ledgerline-langue', l)}catch(e){}}
-  (function(){let l='fr';try{l=localStorage.getItem('ledgerline-langue')||(navigator.language||'fr').slice(0,2)}catch(e){}
-    if(l!=='fr')langue('en')})();
-</script>
 <script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
