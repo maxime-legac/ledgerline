@@ -115,9 +115,9 @@
     <table>
       <thead><tr><th scope="col">Artist</th><th scope="col" class="n net">Net sales</th><th scope="col" class="n droits">Royalties</th><th scope="col" class="n">Recouped</th><th scope="col" class="n">Payable</th><th scope="col"><span class="cache">Statement</span></th></tr></thead>
       <tbody>
-      <tr><td>Nadia Kross</td><td class="n net">€370.35</td><td class="n droits">€174.55</td><td class="n">€0.00</td><td class="n">€174.55</td><td><a class="pdf" href="../releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Nadia Kross's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Ølm</td><td class="n net">€602.65</td><td class="n droits">€290.70</td><td class="n">−€290.70</td><td class="n">€0.00</td><td><a class="pdf" href="../releve-exemple-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Ølm's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Verso Dub</td><td class="n net">€55.50</td><td class="n droits">€33.30</td><td class="n">€0.00</td><td class="n">€33.30</td><td><a class="pdf" href="../releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Verso Dub's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Nadia Kross</td><td class="n net">€370.35</td><td class="n droits">€174.55</td><td class="n">€0.00</td><td class="n">€174.55</td><td><a class="pdf" href="../royalty-statement-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Nadia Kross's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Ølm</td><td class="n net">€602.65</td><td class="n droits">€290.70</td><td class="n">−€290.70</td><td class="n">€0.00</td><td><a class="pdf" href="../royalty-statement-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Ølm's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
+      <tr><td>Verso Dub</td><td class="n net">€55.50</td><td class="n droits">€33.30</td><td class="n">€0.00</td><td class="n">€33.30</td><td><a class="pdf" href="../royalty-statement-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Verso Dub's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
       </tbody>
     </table>
   </div>
@@ -144,8 +144,8 @@
   <h2>The tool itself</h2>
   <p class="intro">The results screen with the example that comes with the tool: each artist's share, the recouped advance, and the statement ready to print as a PDF.</p>
   <figure class="outil">
-    <img src="../outil.webp" srcset="../outil-1150.webp 1150w, ../outil.webp 2300w" sizes="(max-width: 1080px) calc(100vw - 48px), 1032px" width="2300" height="2920" loading="lazy" alt="Ledgerline at step 3, “Statements”: three artists, their royalties, the recouped advance and Ølm's royalty statement.">
-    <figcaption>Sample figures (interface in French for now). The three PDF statements: <a href="../releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="../releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="../releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</figcaption>
+    <img src="../tool.webp" srcset="../tool-1150.webp 1150w, ../tool.webp 2300w" sizes="(max-width: 1080px) calc(100vw - 48px), 1032px" width="2300" height="2965" loading="lazy" alt="Ledgerline at step 3, “Statements”: three artists, their royalties, the recouped advance and Ølm's royalty statement.">
+    <figcaption>Sample figures. The three PDF statements: <a href="../royalty-statement-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="../royalty-statement-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="../royalty-statement-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</figcaption>
   </figure>
 </section>
 
@@ -179,7 +179,7 @@
 
 <section class="large" id="liste">
   <h2>Try Ledgerline</h2>
-  <p class="intro">Right after you sign up, the trial tool opens: you can use it straight away with your own files (its interface is in French for now, but it can issue statements in English). We'll email you when the full version launches. The first 50 labels to sign up get 3 months free.</p>
+  <p class="intro">Right after you sign up, the trial tool opens: you can use it straight away with your own files. It issues statements in English or French. We'll email you when the full version launches. The first 50 labels to sign up get 3 months free.</p>
   <form id="formulaire">
     <div class="deux">
       <label>Label name<input name="label" required maxlength="120"></label>
@@ -195,7 +195,7 @@
     <p class="petit" style="margin:0">Your email is only used to tell you when we launch. To stop hearing from us, just reply “STOP”. <a href="mentions-legales.html#donnees">Your data</a></p>
     <div class="retour" id="retour"></div>
   </form>
-  <p class="petit">Already signed up? <a class="lien-outil" href="https://app.ledgerlineroyalties.com/">Open the tool</a></p>
+  <p class="petit">Already signed up? <a class="lien-outil" href="https://app.ledgerlineroyalties.com/en">Open the tool</a></p>
 </section>
 
 <section class="large">
@@ -224,7 +224,7 @@
   // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
   const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSeTbUJzXqpJbWKXTUnd4kjHnZZ7AuFkZY9f5TIA8TbKjexY3g/formResponse";
   // Idée 6 : adresse de l'outil en ligne, montrée juste après l'inscription ; vide = pas encore en ligne.
-  const ADRESSE_OUTIL = "https://app.ledgerlineroyalties.com/";
+  const ADRESSE_OUTIL = document.documentElement.lang === "en" ? "https://app.ledgerlineroyalties.com/en" : "https://app.ledgerlineroyalties.com/";
   // Après l'inscription, l'outil s'ouvre tout seul dans l'onglet (le lien reste là si l'ouverture tarde).
   function merci(r,en){ r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.';
     if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
