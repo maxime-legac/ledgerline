@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to find your distributor's sales report (CSV, Excel)</title>
+<meta name="description" content="Bandcamp, DistroKid, LabelWorx, Symphonic, TuneCore, Believe… where to click at each distributor to download your detailed sales report and make your artist statements.">
+<link rel="canonical" href="https://ledgerlineroyalties.com/en/find-your-sales-report.html">
+<link rel="alternate" hreflang="fr" href="https://ledgerlineroyalties.com/ou-trouver-fichier-ventes.html">
+<link rel="alternate" hreflang="en" href="https://ledgerlineroyalties.com/en/find-your-sales-report.html">
+<link rel="alternate" hreflang="x-default" href="https://ledgerlineroyalties.com/en/find-your-sales-report.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledgerline">
+<meta property="og:title" content="Where to find your distributor's sales report (CSV, Excel)">
+<meta property="og:description" content="Bandcamp, DistroKid, LabelWorx, Symphonic, TuneCore, Believe… where to click at each distributor to download your detailed sales report and make your artist statements.">
+<meta property="og:url" content="https://ledgerlineroyalties.com/en/find-your-sales-report.html">
+<meta property="og:image" content="https://ledgerlineroyalties.com/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Inter";src:url(../inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
+  :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;font-size:17px}
+  a{color:var(--accent)}
+  .large{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.barre{position:sticky;top:0;z-index:5;background:rgba(13,14,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  header.barre .large{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:20px;display:flex;align-items:center;gap:10px}
+  .logo svg{width:30px;height:30px;flex:none}
+  .langues a{display:inline-block;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;font-size:14px;line-height:1.5;text-decoration:none}
+  .langues a.actif{color:var(--accent);border-color:var(--accent)}
+  /* Le bouton « S'inscrire » reste dans la barre du haut : la suite est toujours à un clic. */
+  .droite{display:flex;align-items:center;gap:12px}
+  .cta{background:var(--accent);color:#0d0e12;font-weight:700;font-size:14px;padding:7px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+  .cta:hover{filter:brightness(1.08)}
+  @media (max-width:420px){header.barre .large{padding:0 14px}.logo{font-size:17px;gap:8px}.logo svg{width:24px;height:24px}.droite{gap:8px}.langues a{padding:3px 7px;font-size:13px}.cta{padding:6px 10px;font-size:13px}}
+  .hero{padding:88px 24px 56px;text-align:center}
+  .etiquette{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(198,255,61,.35);padding:4px 12px;border-radius:99px;margin-bottom:22px}
+  h1,h2,.sous{text-wrap:balance}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
+  .bouton{display:inline-block;font-family:inherit;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
+  .bouton:hover{filter:brightness(1.08)}
+  .bouton.second{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1px #4a5063}
+  .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .petit{font-size:14px;color:var(--doux);margin-top:14px}
+  /* La vidéo de présentation : image fixe et gros bouton, rien n'est téléchargé avant le clic. */
+  .film{margin:52px auto 0;max-width:980px}
+  .ecran{position:relative}
+  .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d0e12;border:1px solid var(--trait);border-radius:var(--rayon);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .lire{position:absolute;inset:0;margin:auto;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:50%;border:none;background:var(--accent);cursor:pointer;box-shadow:0 0 0 12px rgba(198,255,61,.22),0 16px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  .lire:hover{filter:brightness(1.08)}
+  .lire svg{width:42%;height:42%;margin-left:8%}
+  .reconnus{text-align:center;padding-top:44px}
+  .reconnus p{color:var(--doux);font-size:15px}
+  .reconnus ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 16px}
+  .reconnus li{border:1px solid var(--trait);background:var(--fond2);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px}
+  .releve{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(26px,5vw,60px);align-items:center}
+  .releve img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .coches{list-style:none;margin:0 0 24px}
+  .coches li{padding:7px 0 7px 30px;position:relative;color:var(--doux)}
+  .coches li::before{content:"✓";color:var(--accent);position:absolute;left:0;font-weight:700}
+  .coches b{color:var(--texte);font-weight:600}
+  .compare{width:100%;max-width:860px;border-collapse:collapse;font-size:16px}
+  .compare th,.compare td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--trait);vertical-align:top}
+  .compare thead th{color:var(--doux);font-size:13px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+  .compare thead th:last-child{color:var(--accent)}
+  .compare tbody th{font-weight:600;width:28%}
+  .compare td{color:var(--doux);width:36%}
+  .compare td:last-child{color:var(--texte)}
+  section.large{padding-top:clamp(52px,8vw,80px)}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+  .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .grille.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+  @media (max-width:900px){.grille.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.grille.six{grid-template-columns:minmax(0,1fr)}}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
+  .carte b.num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:rgba(124,92,255,.18);color:#b9a9ff;margin-bottom:14px}
+  .carte h3{font-size:19px;margin-bottom:8px}
+  .carte p{color:var(--doux);font-size:16px}
+  .prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px}
+  .prix .carte .montant{font-size:40px;font-weight:800;margin:6px 0 2px}
+  .prix .carte.mise{border-color:var(--accent)}
+  .prix ul{list-style:none;margin-top:14px}
+  .prix li{padding:5px 0;color:var(--doux)}
+  .prix li::before{content:"✓  ";color:var(--accent)}
+  form{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:28px;max-width:640px;display:grid;gap:16px}
+  label{font-size:15px;color:var(--doux);display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;background:var(--fond);color:var(--texte);border:1px solid var(--trait);border-radius:10px;padding:12px 14px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .retour{padding:14px;border-radius:10px;background:rgba(198,255,61,.1);color:var(--accent);display:none}
+  details{border-bottom:1px solid var(--trait);padding:18px 0;max-width:760px}
+  summary{cursor:pointer;font-weight:600;font-size:18px}
+  details p{color:var(--doux);margin-top:10px}
+  footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
+  footer a{color:var(--doux)}
+  .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:760px){.releve{grid-template-columns:1fr}}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}.film{margin-top:38px}.lire{box-shadow:0 0 0 8px rgba(198,255,61,.22)}.compare{font-size:14px}.compare th,.compare td{padding:11px 6px}.compare thead th{font-size:11px;letter-spacing:.3px}}
+</style>
+<style>
+  .logo{color:inherit;text-decoration:none}
+  .hero{padding-bottom:0}
+  .distrib{display:flex;flex-direction:column}
+  .distrib p b{color:var(--texte);font-weight:600}
+  .distrib .source{margin-top:auto;padding-top:16px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+  .type{border:1px solid var(--trait);border-radius:7px;padding:2px 9px;color:var(--texte);font-weight:600;font-size:13px}
+  .liste{max-width:760px;padding-left:22px;color:var(--doux)} .liste li{padding:6px 0} .liste b{color:var(--texte)}
+  .suite{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:clamp(22px,4vw,38px);max-width:960px} .suite p{color:var(--doux);margin-bottom:22px;max-width:680px} .suite .boutons{justify-content:flex-start}
+</style>
+</head>
+<body>
+<header class="barre"><div class="large">
+  <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</a>
+  <div class="droite">
+    <div class="langues" role="group" aria-label="Langue / Language"><a lang="fr" hreflang="fr" href="../ou-trouver-fichier-ventes.html">FR</a> <a class="actif" lang="en" aria-current="true" href="find-your-sales-report.html">EN</a></div>
+    <a class="cta" href="./#liste">Sign up</a>
+  </div>
+</div></header>
+
+<main>
+<div class="hero large">
+  <span class="etiquette">A guide for labels</span>
+  <h1>Where to find your distributor's sales report</h1>
+  <p class="sous">To make your artist statements you need the detailed report: one row per track and per store. Here is where to click to get it.</p>
+</div>
+
+<section class="large">
+  <h2>Distributor by distributor</h2>
+  <p class="intro">Menu names are the ones on each distributor's website.</p>
+  <div class="grille">
+    <div class="carte distrib"><h3>Bandcamp</h3>
+      <p><b>Tools</b> › <b>Reports</b> › <b>Raw data report</b>, pick the dates, then export. Take “raw data” (the detail), not “revenue summary”.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://get.bandcamp.help/en/articles/15263368-reading-your-raw-data-sales-report" rel="noopener" target="_blank">Official help</a></p></div>
+    <div class="carte distrib"><h3>DistroKid</h3>
+      <p><b>Bank</b> › <b>See excruciating detail</b>, then the download button on the right. Filters let you take one period only.</p>
+      <p class="source"><span class="type">TSV or CSV</span> <a href="https://help.usemogul.com/en/articles/8418049-how-to-download-your-earnings-and-statement-files-from-distrokid" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>LabelWorx</h3>
+      <p><b>Statements</b>, then the “XLSX” button in the “Download” column.</p>
+      <p class="source"><span class="type">Excel</span> <a href="https://info.xposuremusic.com/instructions/labelworx" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>Symphonic</h3>
+      <p><b>Royalties</b> › <b>Royalty Summary</b>, pick the period, “View Details”, then “Earnings Report”.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://help.usemogul.com/en/articles/8431147-how-to-download-your-statements-and-earnings-files-from-symphonic" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>TuneCore</h3>
+      <p><b>Money &amp; Analytics</b> › <b>Sales Report</b>, filter the period, then “Download This Report”.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://support.tunecore.com/hc/en-us/articles/115006684868" rel="noopener" target="_blank">Official help</a></p></div>
+    <div class="carte distrib"><h3>Believe</h3>
+      <p><b>Backstage</b> › <b>Financial</b> › <b>Financial Reports</b>, then “Generate Your Report”. For more than three months, you request the report and get it later.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://info.xposuremusic.com/instructions/believe" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>Ditto</h3>
+      <p><b>Royalties</b> › <b>Sales</b> › <b>Export your sales data</b>, type “Date Range”, “Apply”, then “Export”: the file is emailed to you.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://help.usemogul.com/en/articles/8771473-how-to-get-your-earnings-statements-from-ditto" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>LabelGrid</h3>
+      <p><b>Royalties</b> › <b>Statements</b>, then the arrow next to the period. Drop the .zip into Ledgerline as it is.</p>
+      <p class="source"><span class="type">CSV in a .zip</span> <a href="https://help.labelgrid.com/en/royalties/export-statements/" rel="noopener" target="_blank">Official help</a></p></div>
+    <div class="carte distrib"><h3>CD Baby</h3>
+      <p><b>Earnings</b> › <b>Earnings Report</b>, monthly or yearly, then “Get Report”.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://support.cdbaby.com/hc/en-us/articles/37032034337421-How-do-I-download-my-earnings-reports" rel="noopener" target="_blank">Official help</a></p></div>
+    <div class="carte distrib"><h3>AWAL</h3>
+      <p><b>More</b> › <b>Statements</b>, then “CSV” next to each month.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://info.xposuremusic.com/instructions/awal" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>The Orchard</h3>
+      <p>Request a report for each month, then open it with “View requested”.</p>
+      <p class="source"><span class="type">Excel</span> <a href="https://info.xposuremusic.com/instructions/the-orchard" rel="noopener" target="_blank">Step-by-step guide</a></p></div>
+    <div class="carte distrib"><h3>iMusician</h3>
+      <p><b>Revenue</b> › <b>Statements</b>, “Download your sales data”, then pick up the file under Account › Downloads.</p>
+      <p class="source"><span class="type">CSV</span> <a href="https://imusician.pro/en/support/faqs/article/how-can-i-manage-my-sales-reports" rel="noopener" target="_blank">Official help</a></p></div>
+  </div>
+  <p class="petit">Paths checked on 2&nbsp;January 2027, in the official help where it gives them, otherwise in a public guide. Has a menu changed? Tell us at <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a>.</p>
+</section>
+
+<section class="large">
+  <h2>Yours isn't listed?</h2>
+  <p class="intro">Look for “Statements”, “Reports”, “Sales” or “Royalties” in the menu and take the most detailed file. If there is only a PDF, ask your distributor for a CSV or Excel export.</p>
+  <ul class="liste">
+    <li><b>The same period everywhere.</b> Take the same quarter or half-year from each distributor and from Bandcamp.</li>
+    <li><b>The file as it is.</b> Don't re-save it from Excel first: long barcodes and dates can get damaged.</li>
+    <li><b>The net amount.</b> That's what the label receives once the store and the distributor have taken their cut.</li>
+    <li><b>A copy on the side.</b> Keep each file with the statements you make from it: an artist may ask for the detail later.</li>
+  </ul>
+</section>
+
+<section class="large">
+  <div class="suite">
+    <h2>Got your file?</h2>
+    <p>Drop it into Ledgerline: the columns are detected, you set each artist's share, and the PDF statements are ready. The file never leaves your computer.</p>
+    <div class="boutons">
+      <a class="bouton" href="https://app.ledgerlineroyalties.com/en" data-goatcounter-click="guide-outil-en">Open the tool</a>
+      <a class="bouton second" href="./#video">Watch the video (35&nbsp;s)</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="large">
+  <p>Ledgerline · made in France by Maxime Le Gac · <a href="royalty-statement-template.html">Free Excel template</a> · <a href="find-your-sales-report.html">Find your sales report</a> · <a href="mentions-legales.html" id="mentions">Legal notice and data</a> · <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a></p>
+</div></footer>
+
+<script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

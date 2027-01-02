@@ -24,7 +24,10 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ledgerline", "url": "https://ledgerlineroyalties.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": ["fr", "en"], "description": "Relevés de droits PDF des artistes d'un label, à partir des fichiers de ventes des distributeurs et de Bandcamp.", "author": {"@type": "Person", "name": "Maxime Le Gac"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "VideoObject", "name": "Ledgerline en 35 secondes", "inLanguage": "fr", "duration": "PT35S", "description": "Des fichiers de ventes aux relevés PDF des artistes, en quatre étapes.", "thumbnailUrl": "https://ledgerlineroyalties.com/film-fr.webp", "contentUrl": "https://ledgerlineroyalties.com/film-fr.mp4", "uploadDate": "2027-01-02T19:59:16+01:00"}]}</script>
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:"Inter";src:url(inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
   :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -44,6 +47,7 @@
   @media (max-width:420px){header.barre .large{padding:0 14px}.logo{font-size:17px;gap:8px}.logo svg{width:24px;height:24px}.droite{gap:8px}.langues a{padding:3px 7px;font-size:13px}.cta{padding:6px 10px;font-size:13px}}
   .hero{padding:88px 24px 56px;text-align:center}
   .etiquette{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(198,255,61,.35);padding:4px 12px;border-radius:99px;margin-bottom:22px}
+  h1,h2,.sous{text-wrap:balance}
   h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
   h1 em{font-style:normal;color:var(--accent)}
   .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
@@ -52,22 +56,37 @@
   .bouton.second{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1px #4a5063}
   .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .petit{font-size:14px;color:var(--doux);margin-top:14px}
-  .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .apercu table{width:100%;border-collapse:collapse;font-size:15px}
-  .apercu th,.apercu td{padding:10px 12px;border-bottom:1px solid var(--trait)}
-  .apercu th{color:var(--doux);font-weight:600;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
-  .apercu td.n,.apercu th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .apercu td:first-child{white-space:nowrap}
-  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:none}
-  .apercu .pdf:hover{text-decoration:underline}
-  .apercu + .petit{margin-top:16px}
-  .outil{margin:0}
-  .outil img{display:block;width:100%;height:auto;border-radius:var(--rayon);border:1px solid var(--trait);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .outil figcaption{color:var(--doux);font-size:15px;margin-top:14px}
+  /* La vidéo de présentation : image fixe et gros bouton, rien n'est téléchargé avant le clic. */
+  .film{margin:52px auto 0;max-width:980px}
+  .ecran{position:relative}
+  .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d0e12;border:1px solid var(--trait);border-radius:var(--rayon);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .lire{position:absolute;inset:0;margin:auto;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:50%;border:none;background:var(--accent);cursor:pointer;box-shadow:0 0 0 12px rgba(198,255,61,.22),0 16px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  .lire:hover{filter:brightness(1.08)}
+  .lire svg{width:42%;height:42%;margin-left:8%}
+  .reconnus{text-align:center;padding-top:44px}
+  .reconnus p{color:var(--doux);font-size:15px}
+  .reconnus ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 16px}
+  .reconnus li{border:1px solid var(--trait);background:var(--fond2);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px}
+  .releve{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(26px,5vw,60px);align-items:center}
+  .releve img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .coches{list-style:none;margin:0 0 24px}
+  .coches li{padding:7px 0 7px 30px;position:relative;color:var(--doux)}
+  .coches li::before{content:"✓";color:var(--accent);position:absolute;left:0;font-weight:700}
+  .coches b{color:var(--texte);font-weight:600}
+  .compare{width:100%;max-width:860px;border-collapse:collapse;font-size:16px}
+  .compare th,.compare td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--trait);vertical-align:top}
+  .compare thead th{color:var(--doux);font-size:13px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+  .compare thead th:last-child{color:var(--accent)}
+  .compare tbody th{font-weight:600;width:28%}
+  .compare td{color:var(--doux);width:36%}
+  .compare td:last-child{color:var(--texte)}
   section.large{padding-top:clamp(52px,8vw,80px)}
   h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
   .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
   .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .grille.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+  @media (max-width:900px){.grille.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.grille.six{grid-template-columns:minmax(0,1fr)}}
   .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
   .carte b.num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:rgba(124,92,255,.18);color:#b9a9ff;margin-bottom:14px}
   .carte h3{font-size:19px;margin-bottom:8px}
@@ -90,10 +109,8 @@
   footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
   footer a{color:var(--doux)}
   .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.apercu th.n{white-space:normal}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
-  .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
-  @media (max-width:380px){.apercu{padding:8px}.apercu table{font-size:13px}.apercu th,.apercu td{padding:8px 4px}}
+  @media (max-width:760px){.releve{grid-template-columns:1fr}}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}.film{margin-top:38px}.lire{box-shadow:0 0 0 8px rgba(198,255,61,.22)}.compare{font-size:14px}.compare th,.compare td{padding:11px 6px}.compare thead th{font-size:11px;letter-spacing:.3px}}
 </style>
 </head>
 <body>
@@ -109,25 +126,27 @@
 <div class="hero large">
   <span class="etiquette">Pour les labels de musique électronique</span>
   <h1>Les relevés de vos artistes en <em>5&nbsp;minutes</em>, pas en un week&#8209;end.</h1>
-  <p class="sous">Déposez les fichiers de ventes de votre distributeur et de Bandcamp. Ledgerline calcule la part de chaque artiste, déduit les avances et les frais, et prépare son relevé en PDF. Vos fichiers de ventes ne sont jamais envoyés sur un serveur.</p>
+  <p class="sous">Déposez les fichiers de ventes de votre distributeur et de Bandcamp. Ledgerline calcule la part de chaque artiste, déduit les avances et les frais, et prépare un relevé PDF par artiste. Vos fichiers de ventes ne quittent jamais votre ordinateur.</p>
   <!-- Voir l'outil d'abord, sans inscription : sur les 32 premières visites, personne n'était allé plus loin que le formulaire. -->
   <div class="boutons">
-    <a class="bouton" href="https://app.ledgerlineroyalties.com/#resultat">Voir l'outil avec un exemple</a>
-    <a class="bouton second" href="#liste">S'inscrire&nbsp;: 3&nbsp;mois offerts</a>
+    <a class="bouton" href="https://app.ledgerlineroyalties.com/#resultat" data-goatcounter-click="clic-exemple">Voir l'outil avec un exemple</a>
+    <a class="bouton second" href="#liste" data-goatcounter-click="clic-inscription">S'inscrire&nbsp;: 3&nbsp;mois offerts</a>
   </div>
   <p class="petit">L'exemple s'ouvre tout de suite, sans inscription. 3&nbsp;mois offerts aux 50&nbsp;premiers labels inscrits.</p>
 
-  <div class="apercu">
-    <table>
-      <thead><tr><th scope="col">Artiste</th><th scope="col" class="n net">Ventes nettes</th><th scope="col" class="n droits">Droits</th><th scope="col" class="n">Avance déduite</th><th scope="col" class="n">À payer</th><th scope="col"><span class="cache">Relevé</span></th></tr></thead>
-      <tbody>
-      <tr><td>Nadia Kross</td><td class="n net">370,35&nbsp;€</td><td class="n droits">174,55&nbsp;€</td><td class="n">0,00&nbsp;€</td><td class="n">174,55&nbsp;€</td><td><a class="pdf" href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache">&nbsp;: relevé de Nadia Kross</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Ølm</td><td class="n net">602,65&nbsp;€</td><td class="n droits">290,70&nbsp;€</td><td class="n">−290,70&nbsp;€</td><td class="n">0,00&nbsp;€</td><td><a class="pdf" href="releve-exemple-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache">&nbsp;: relevé de Ølm</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Verso Dub</td><td class="n net">55,50&nbsp;€</td><td class="n droits">33,30&nbsp;€</td><td class="n">0,00&nbsp;€</td><td class="n">33,30&nbsp;€</td><td><a class="pdf" href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache">&nbsp;: relevé de Verso Dub</span> <span aria-hidden="true">↓</span></a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="petit">Chiffres d'exemple. Cliquez sur «&nbsp;PDF&nbsp;» pour ouvrir un vrai relevé préparé par l'outil.</p>
+  <figure class="film" id="video">
+    <div class="ecran">
+      <video controls preload="none" playsinline width="1280" height="720" poster="film-fr.webp"><source src="film-fr.mp4" type="video/mp4"></video>
+      <button class="lire" type="button"><span class="cache">Regarder la vidéo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="#0d0e12"/></svg></button>
+    </div>
+    <figcaption class="petit">L'outil en 35&nbsp;secondes, sans le son&nbsp;: les fichiers, les parts, le montant à payer, les relevés. Chiffres d'exemple.</figcaption>
+  </figure>
+</div>
+
+<div class="large reconnus">
+  <p>Colonnes reconnues toutes seules</p>
+  <ul><li>Bandcamp</li><li>DistroKid</li><li>TuneCore</li><li>FUGA</li><li>Ditto</li><li>LabelGrid</li></ul>
+  <p>Un autre distributeur&nbsp;? Tout fichier CSV ou Excel convient. <a href="ou-trouver-fichier-ventes.html">Où trouver votre fichier</a></p>
 </div>
 
 <section class="large">
@@ -136,7 +155,7 @@
   <div class="grille">
     <div class="carte"><b class="num">1</b>
       <h3>Déposez vos fichiers</h3>
-      <p>Les fichiers CSV ou Excel de votre distributeur, de Bandcamp, de vos ventes de vinyles. Les colonnes sont reconnues toutes seules.</p>
+      <p>Les fichiers CSV ou Excel de votre distributeur et de Bandcamp, tels quels. Vos ventes de vinyles peuvent aussi se taper à la main.</p>
       </div>
     <div class="carte"><b class="num">2</b>
       <h3>Indiquez les parts</h3>
@@ -144,49 +163,78 @@
       </div>
     <div class="carte"><b class="num">3</b>
       <h3>Envoyez les relevés</h3>
-      <p>Un PDF clair par artiste, titre par titre et magasin par magasin, avec le montant à payer.</p>
+      <p>Un PDF clair par artiste, tous téléchargés en un clic, avec le montant à payer.</p>
       </div>
   </div>
 </section>
 
 <section class="large">
-  <h2>L'outil, tel quel</h2>
-  <p class="intro">L'écran du résultat avec l'exemple fourni dans l'outil&nbsp;: la part de chaque artiste, l'avance déduite, et le relevé prêt à imprimer en PDF.</p>
-  <figure class="outil">
-    <img src="outil.webp" srcset="outil-1150.webp 1150w, outil.webp 2300w" sizes="(max-width: 1080px) calc(100vw - 48px), 1032px" width="2300" height="2920" loading="lazy" alt="Ledgerline à l'étape 3, «&nbsp;Les relevés&nbsp;»&nbsp;: trois artistes, leurs droits, l'avance déduite et le relevé de droits d'Ølm.">
-    <figcaption>Chiffres d'exemple. Les trois relevés en PDF&nbsp;: <a href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</figcaption>
-  </figure>
+  <div class="releve">
+    <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener" data-goatcounter-click="clic-releve-pdf"><img src="releve-exemple-olm.webp" width="1191" height="935" loading="lazy" alt="Relevé de droits d'exemple&nbsp;: l'artiste Ølm, ses quatre titres, 290,70&nbsp;€ de droits, l'avance déduite et ce qu'il reste à déduire."></a>
+    <div>
+      <h2>Ce que reçoit votre artiste</h2>
+      <ul class="coches">
+        <li><b>Chaque titre</b>, avec ses ventes, ses écoutes et sa part</li>
+        <li><b>Chaque magasin</b>, et ce qu'il a rapporté</li>
+        <li><b>L'avance et les frais</b>&nbsp;: ce qui est déduit cette fois, ce qui reste</li>
+        <li><b>Le montant à payer</b>, bien visible</li>
+        <li><b>Votre logo</b> et votre adresse, si vous voulez</li>
+      </ul>
+      <p class="petit">Trois relevés d'exemple en PDF, faits par l'outil&nbsp;: <a href="releve-exemple-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="releve-exemple-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="releve-exemple-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</p>
+    </div>
+  </div>
 </section>
 
 <section class="large">
   <h2>Pensé pour les labels électroniques</h2>
-  <div class="grille quatre">
+  <div class="grille six">
     <div class="carte"><h3>Avances et frais</h3>
-      <p>Avance, mastering, pressage&nbsp;: déduits de la part de l'artiste avant tout paiement, et reportés d'un relevé à l'autre.</p>
+      <p>Avance, mastering, pressage&nbsp;: déduits de la part de l'artiste, ou avant le partage si vos contrats sont à 50/50 après frais. Ce qui reste passe au relevé suivant.</p>
       </div>
     <div class="carte"><h3>Remixes et EP à plusieurs</h3>
       <p>Un remix partagé entre l'artiste et le remixeur, un EP à quatre artistes&nbsp;: chaque titre a ses propres parts.</p>
       </div>
+    <div class="carte"><h3>Vinyles, licences, merch</h3>
+      <p>Pas de fichier&nbsp;? Tapez la vente à la main&nbsp;: elle rejoint le relevé de l'artiste avec le reste.</p>
+      </div>
+    <div class="carte"><h3>Petites sommes</h3>
+      <p>Fixez un paiement minimum, 50&nbsp;€ par exemple. En dessous, la somme est reportée à la fois suivante, et le relevé le dit.</p>
+      </div>
     <div class="carte"><h3>Vos fichiers restent chez vous</h3>
-      <p>Le calcul se fait dans votre navigateur. Aucun fichier de ventes n'est envoyé sur un serveur.</p>
+      <p>Tout se calcule dans votre navigateur. Une fois la page ouverte, vous pouvez même couper internet.</p>
       </div>
     <div class="carte"><h3>Sans installation</h3>
-      <p>Une simple page web, rien à installer. Pas de démo à réserver ni d'appel commercial. Relevés en français ou en anglais.</p>
+      <p>Une simple page web. Pas de démo à réserver ni d'appel commercial. Relevés en français ou en anglais.</p>
       </div>
   </div>
 </section>
 
 <section class="large">
-  <h2>Prix prévus</h2>
+  <h2>Et par rapport à un tableur&nbsp;?</h2>
+  <p class="intro">Un tableur fait l'affaire pour deux artistes. Si vous préférez en rester là, notre <a href="modele-releve-royalties.html">modèle Excel</a> est gratuit.</p>
+  <table class="compare">
+    <thead><tr><td></td><th scope="col">Tableur</th><th scope="col">Ledgerline</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Plusieurs distributeurs</th><td>Colonnes à remettre en ordre à la main</td><td>Colonnes reconnues, devises converties</td></tr>
+      <tr><th scope="row">Remix partagé</th><td>Une formule par titre</td><td>Une part par titre, gardée pour la suite</td></tr>
+      <tr><th scope="row">Avance restante</th><td>À recopier d'un trimestre à l'autre</td><td>Reportée toute seule</td></tr>
+      <tr><th scope="row">Relevés des artistes</th><td>À exporter un par un</td><td>Un PDF par artiste, tous en un clic</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="large">
+  <h2>Des prix simples</h2>
+  <p class="intro">Aujourd'hui, tout est gratuit, sans limite. Quand les abonnements ouvriront, vous serez prévenu avant, et les prix seront ceux-ci.</p>
   <div class="prix">
     <div class="carte"><h3>Petit label</h3>
       <div class="montant">0&nbsp;€</div>
       <p>jusqu'à 3 artistes</p>
-      <ul><li>Relevés PDF illimités</li><li>Avances et frais</li></ul></div>
+      <ul><li>Toutes les fonctions de l'outil</li><li>Relevés PDF illimités</li></ul></div>
     <div class="carte mise"><h3>Label</h3>
       <div class="montant">9&nbsp;€ <small style="font-size:16px;color:var(--doux)">/ mois</small></div>
       <p>artistes illimités</p>
-      <ul><li>Tout ce qu'offre la formule gratuite</li><li>Envoi des relevés par e-mail</li><li>Historique des périodes</li></ul></div>
+      <ul><li>Tout ce qu'offre la formule gratuite</li><li>Envoi des relevés par e-mail</li><li>3&nbsp;mois offerts aux 50&nbsp;premiers labels inscrits</li></ul></div>
   </div>
 </section>
 
@@ -208,22 +256,28 @@
     <p class="petit" style="margin:0">On vous écrit seulement au sujet de Ledgerline&nbsp;: un mot de bienvenue, puis l'ouverture des abonnements. Pour ne plus rien recevoir, répondez simplement «&nbsp;STOP&nbsp;». <a href="mentions-legales.html#donnees">Vos données</a></p>
     <div class="retour" id="retour"></div>
   </form>
-  <p class="petit">Envie d'essayer avant de vous inscrire, ou déjà inscrit&nbsp;? <a href="https://app.ledgerlineroyalties.com/">Ouvrir l'outil</a></p>
+  <p class="petit">Envie d'essayer avant de vous inscrire, ou déjà inscrit&nbsp;? <a href="https://app.ledgerlineroyalties.com/" data-goatcounter-click="clic-outil">Ouvrir l'outil</a></p>
 </section>
 
 <section class="large">
   <h2>Questions</h2>
   <details><summary>Quels distributeurs&nbsp;?</summary>
-    <p>Tous ceux qui vous laissent télécharger vos ventes en fichier CSV, TSV ou Excel (.xlsx). Les colonnes de Bandcamp, DistroKid, TuneCore, FUGA, Ditto et LabelGrid sont reconnues toutes seules. Pour un autre, si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu.</p>
+    <p>Tous ceux qui vous laissent télécharger vos ventes en fichier CSV, TSV ou Excel (.xlsx). Les colonnes de Bandcamp, DistroKid, TuneCore, FUGA, Ditto et LabelGrid sont reconnues toutes seules. Pour un autre, si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu. Notre guide montre <a href="ou-trouver-fichier-ventes.html">où trouver ce fichier chez chaque distributeur</a>.</p>
     </details>
   <details><summary>Où vont mes données&nbsp;?</summary>
-    <p>Vos fichiers de ventes ne quittent pas votre ordinateur&nbsp;: le calcul se fait dans votre navigateur, et vos réglages restent chez vous.</p>
+    <p>Vos fichiers de ventes ne quittent pas votre ordinateur&nbsp;: le calcul se fait dans votre navigateur, et vos réglages restent chez vous. Vous pouvez le vérifier&nbsp;: ouvrez l'outil, coupez internet, et faites vos relevés.</p>
     </details>
   <details><summary>Mon distributeur n'est pas reconnu&nbsp;?</summary>
     <p>Choisissez les colonnes une fois, à la main&nbsp;: c'est retenu pour la suite. Vous pouvez aussi nous envoyer un fichier d'exemple (avec de faux chiffres si vous préférez) à <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a>&nbsp;: on l'ajoute pour qu'il soit reconnu tout seul.</p>
     </details>
-  <details><summary>La version d'essai est-elle gratuite&nbsp;?</summary>
-    <p>Oui, entièrement, sans carte bancaire ni engagement. Les prix ci-dessus s'appliqueront à l'ouverture des abonnements, et on vous préviendra avant.</p>
+  <details><summary>Je commence en cours de route, avec des avances déjà en partie remboursées&nbsp;?</summary>
+    <p>Oui&nbsp;: à l'étape&nbsp;2, indiquez ce qu'il reste à récupérer sur l'avance de chaque artiste, et ce que vous lui devez encore de la fois d'avant. L'outil continue à partir de là, et reporte le reste d'un relevé à l'autre.</p>
+    </details>
+  <details><summary>Que se passe-t-il si je ferme la page&nbsp;?</summary>
+    <p>Vos parts, vos avances et vos périodes clôturées sont gardées dans votre navigateur&nbsp;: la fois suivante, il reste seulement à déposer les nouveaux fichiers. Le bouton «&nbsp;Télécharger mes réglages&nbsp;» vous en donne une copie, ou les emporte sur un autre ordinateur.</p>
+    </details>
+  <details><summary>L'essai est-il gratuit&nbsp;?</summary>
+    <p>Oui, entièrement, sans carte bancaire ni engagement. Rien ne deviendra payant sans votre accord&nbsp;: à l'ouverture des abonnements, vous choisirez.</p>
     </details>
   <details><summary>Je préfère rester sur Excel&nbsp;?</summary>
     <p>Prenez notre <a href="modele-releve-royalties.html">modèle de relevé de royalties</a>, gratuit et sans inscription, avec un calculateur.</p>
@@ -241,7 +295,7 @@
 </main>
 
 <footer><div class="large">
-  <p>Ledgerline · fait en France par Maxime Le Gac · <a href="modele-releve-royalties.html">Modèle Excel gratuit</a> · <a href="mentions-legales.html" id="mentions">Mentions légales et données</a> · <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a></p>
+  <p>Ledgerline · fait en France par Maxime Le Gac · <a href="modele-releve-royalties.html">Modèle Excel gratuit</a> · <a href="ou-trouver-fichier-ventes.html">Trouver son fichier de ventes</a> · <a href="mentions-legales.html" id="mentions">Mentions légales et données</a> · <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a></p>
 </div></footer>
 
 <script>
@@ -277,6 +331,16 @@
       if(rep.ok) e.target.reset();
     }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
   });
+</script>
+<script>
+  // Vidéo de présentation : le gros bouton la lance, puis laisse la place aux commandes du navigateur. Une lecture = un évènement compté.
+  (function(){ const v=document.querySelector('.film video'), b=document.querySelector('.lire'); let compte=false;
+    v.controls=false;
+    b.addEventListener('click',()=>{ v.controls=true; v.play(); v.focus(); });
+    v.addEventListener('play',()=>{ v.controls=true; b.style.display='none';
+      if(!compte && window.goatcounter && window.goatcounter.count){ compte=true; window.goatcounter.count({path:'video-'+document.documentElement.lang, title:'vidéo de présentation', event:true}); } });
+    v.addEventListener('ended',()=>{ if(document.fullscreenElement) document.exitFullscreen(); v.controls=false; v.load(); b.style.display=''; });
+  })();
 </script>
 <script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

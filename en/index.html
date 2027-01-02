@@ -24,7 +24,10 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Ledgerline", "url": "https://ledgerlineroyalties.com/en/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": ["fr", "en"], "description": "PDF royalty statements for a label's artists, made from distributor and Bandcamp sales reports.", "author": {"@type": "Person", "name": "Maxime Le Gac"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "VideoObject", "name": "Ledgerline in 35 seconds", "inLanguage": "en", "duration": "PT35S", "description": "From sales reports to artist PDF statements, in four steps.", "thumbnailUrl": "https://ledgerlineroyalties.com/film-en.webp", "contentUrl": "https://ledgerlineroyalties.com/film-en.mp4", "uploadDate": "2027-01-02T19:59:21+01:00"}]}</script>
+<link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face{font-family:"Inter";src:url(../inter.woff2) format("woff2");font-weight:400 800;font-display:swap}
   :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -44,6 +47,7 @@
   @media (max-width:420px){header.barre .large{padding:0 14px}.logo{font-size:17px;gap:8px}.logo svg{width:24px;height:24px}.droite{gap:8px}.langues a{padding:3px 7px;font-size:13px}.cta{padding:6px 10px;font-size:13px}}
   .hero{padding:88px 24px 56px;text-align:center}
   .etiquette{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(198,255,61,.35);padding:4px 12px;border-radius:99px;margin-bottom:22px}
+  h1,h2,.sous{text-wrap:balance}
   h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
   h1 em{font-style:normal;color:var(--accent)}
   .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
@@ -52,22 +56,37 @@
   .bouton.second{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1px #4a5063}
   .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .petit{font-size:14px;color:var(--doux);margin-top:14px}
-  .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .apercu table{width:100%;border-collapse:collapse;font-size:15px}
-  .apercu th,.apercu td{padding:10px 12px;border-bottom:1px solid var(--trait)}
-  .apercu th{color:var(--doux);font-weight:600;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
-  .apercu td.n,.apercu th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .apercu td:first-child{white-space:nowrap}
-  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:none}
-  .apercu .pdf:hover{text-decoration:underline}
-  .apercu + .petit{margin-top:16px}
-  .outil{margin:0}
-  .outil img{display:block;width:100%;height:auto;border-radius:var(--rayon);border:1px solid var(--trait);box-shadow:0 30px 80px rgba(0,0,0,.45)}
-  .outil figcaption{color:var(--doux);font-size:15px;margin-top:14px}
+  /* La vidéo de présentation : image fixe et gros bouton, rien n'est téléchargé avant le clic. */
+  .film{margin:52px auto 0;max-width:980px}
+  .ecran{position:relative}
+  .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d0e12;border:1px solid var(--trait);border-radius:var(--rayon);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .lire{position:absolute;inset:0;margin:auto;width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);border-radius:50%;border:none;background:var(--accent);cursor:pointer;box-shadow:0 0 0 12px rgba(198,255,61,.22),0 16px 40px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+  .lire:hover{filter:brightness(1.08)}
+  .lire svg{width:42%;height:42%;margin-left:8%}
+  .reconnus{text-align:center;padding-top:44px}
+  .reconnus p{color:var(--doux);font-size:15px}
+  .reconnus ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 16px}
+  .reconnus li{border:1px solid var(--trait);background:var(--fond2);border-radius:99px;padding:6px 16px;font-weight:600;font-size:15px}
+  .releve{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(26px,5vw,60px);align-items:center}
+  .releve img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .coches{list-style:none;margin:0 0 24px}
+  .coches li{padding:7px 0 7px 30px;position:relative;color:var(--doux)}
+  .coches li::before{content:"✓";color:var(--accent);position:absolute;left:0;font-weight:700}
+  .coches b{color:var(--texte);font-weight:600}
+  .compare{width:100%;max-width:860px;border-collapse:collapse;font-size:16px}
+  .compare th,.compare td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--trait);vertical-align:top}
+  .compare thead th{color:var(--doux);font-size:13px;text-transform:uppercase;letter-spacing:.8px;font-weight:600}
+  .compare thead th:last-child{color:var(--accent)}
+  .compare tbody th{font-weight:600;width:28%}
+  .compare td{color:var(--doux);width:36%}
+  .compare td:last-child{color:var(--texte)}
   section.large{padding-top:clamp(52px,8vw,80px)}
   h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
   .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
   .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .grille.six{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}
+  @media (max-width:900px){.grille.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:600px){.grille.six{grid-template-columns:minmax(0,1fr)}}
   .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
   .carte b.num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:rgba(124,92,255,.18);color:#b9a9ff;margin-bottom:14px}
   .carte h3{font-size:19px;margin-bottom:8px}
@@ -90,10 +109,8 @@
   footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
   footer a{color:var(--doux)}
   .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.apercu th.n{white-space:normal}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
-  .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
-  @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
-  @media (max-width:380px){.apercu{padding:8px}.apercu table{font-size:13px}.apercu th,.apercu td{padding:8px 4px}}
+  @media (max-width:760px){.releve{grid-template-columns:1fr}}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}.film{margin-top:38px}.lire{box-shadow:0 0 0 8px rgba(198,255,61,.22)}.compare{font-size:14px}.compare th,.compare td{padding:11px 6px}.compare thead th{font-size:11px;letter-spacing:.3px}}
 </style>
 </head>
 <body>
@@ -109,25 +126,27 @@
 <div class="hero large">
   <span class="etiquette">For electronic music labels</span>
   <h1>Your artist statements in <em>5&nbsp;minutes</em>, not a whole weekend.</h1>
-  <p class="sous">Drop in the sales reports from your distributor and Bandcamp. Ledgerline works out each artist's share, recoups advances and costs, and prepares their PDF statement. Your sales files are never uploaded to a server.</p>
+  <p class="sous">Drop in the sales reports from your distributor and Bandcamp. Ledgerline works out each artist's share, recoups advances and costs, and prepares one PDF statement per artist. Your sales files never leave your computer.</p>
   <!-- Voir l'outil d'abord, sans inscription : sur les 32 premières visites, personne n'était allé plus loin que le formulaire. -->
   <div class="boutons">
-    <a class="bouton" href="https://app.ledgerlineroyalties.com/en#result">See the tool with an example</a>
-    <a class="bouton second" href="#liste">Sign up: 3&nbsp;months free</a>
+    <a class="bouton" href="https://app.ledgerlineroyalties.com/en#result" data-goatcounter-click="clic-exemple-en">See the tool with an example</a>
+    <a class="bouton second" href="#liste" data-goatcounter-click="clic-inscription-en">Sign up: 3&nbsp;months free</a>
   </div>
   <p class="petit">The example opens right away, no sign-up needed. 3&nbsp;months free for the first 50&nbsp;labels to sign up.</p>
 
-  <div class="apercu">
-    <table>
-      <thead><tr><th scope="col">Artist</th><th scope="col" class="n net">Net sales</th><th scope="col" class="n droits">Royalties</th><th scope="col" class="n">Recouped</th><th scope="col" class="n">Payable</th><th scope="col"><span class="cache">Statement</span></th></tr></thead>
-      <tbody>
-      <tr><td>Nadia Kross</td><td class="n net">€370.35</td><td class="n droits">€174.55</td><td class="n">€0.00</td><td class="n">€174.55</td><td><a class="pdf" href="../royalty-statement-nadia-kross.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Nadia Kross's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Ølm</td><td class="n net">€602.65</td><td class="n droits">€290.70</td><td class="n">−€290.70</td><td class="n">€0.00</td><td><a class="pdf" href="../royalty-statement-olm.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Ølm's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      <tr><td>Verso Dub</td><td class="n net">€55.50</td><td class="n droits">€33.30</td><td class="n">€0.00</td><td class="n">€33.30</td><td><a class="pdf" href="../royalty-statement-verso-dub.pdf" target="_blank" rel="noopener">PDF<span class="cache">: Verso Dub's statement</span> <span aria-hidden="true">↓</span></a></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="petit">Sample figures. Click “PDF” to open a real statement made by the tool.</p>
+  <figure class="film" id="video">
+    <div class="ecran">
+      <video controls preload="none" playsinline width="1280" height="720" poster="../film-en.webp"><source src="../film-en.mp4" type="video/mp4"></video>
+      <button class="lire" type="button"><span class="cache">Watch the video</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9z" fill="#0d0e12"/></svg></button>
+    </div>
+    <figcaption class="petit">The tool in 35&nbsp;seconds, no sound: the files, the splits, the amount to pay, the statements. Sample figures.</figcaption>
+  </figure>
+</div>
+
+<div class="large reconnus">
+  <p>Columns detected automatically</p>
+  <ul><li>Bandcamp</li><li>DistroKid</li><li>TuneCore</li><li>FUGA</li><li>Ditto</li><li>LabelGrid</li></ul>
+  <p>Another distributor? Any CSV or Excel file works. <a href="find-your-sales-report.html">Where to find your file</a></p>
 </div>
 
 <section class="large">
@@ -136,50 +155,77 @@
   <div class="grille">
     <div class="carte"><b class="num">1</b>
       <h3>Drop your files</h3>
-      <p>CSV or Excel reports from your distributor, Bandcamp, your vinyl sales. Columns are detected automatically.</p></div>
+      <p>CSV or Excel reports from your distributor and Bandcamp, just as they are. Vinyl sales can also be typed in by hand.</p></div>
     <div class="carte"><b class="num">2</b>
       <h3>Set the splits</h3>
       <p>50% for one, 60% for another, a remix split two ways: set it once, it's remembered.</p></div>
     <div class="carte"><b class="num">3</b>
       <h3>Send the statements</h3>
-      <p>One clear PDF per artist, track by track and store by store, with the amount to pay.</p></div>
+      <p>One clear PDF per artist, all downloaded in one click, with the amount to pay.</p></div>
   </div>
 </section>
 
 <section class="large">
-  <h2>The tool itself</h2>
-  <p class="intro">The results screen with the example that comes with the tool: each artist's share, the recouped advance, and the statement ready to print as a PDF.</p>
-  <figure class="outil">
-    <img src="../tool.webp" srcset="../tool-1150.webp 1150w, ../tool.webp 2300w" sizes="(max-width: 1080px) calc(100vw - 48px), 1032px" width="2300" height="2965" loading="lazy" alt="Ledgerline at step 3, “Statements”: three artists, their royalties, the recouped advance and Ølm's royalty statement.">
-    <figcaption>Sample figures. The three PDF statements: <a href="../royalty-statement-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="../royalty-statement-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="../royalty-statement-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</figcaption>
-  </figure>
+  <div class="releve">
+    <a href="../royalty-statement-olm.pdf" target="_blank" rel="noopener" data-goatcounter-click="clic-releve-pdf"><img src="../royalty-statement-olm.webp" width="1191" height="983" loading="lazy" alt="Example royalty statement: the artist Ølm, four tracks, €290.70 of royalties, the recouped advance and what is still to recoup."></a>
+    <div>
+      <h2>What your artist receives</h2>
+      <ul class="coches">
+        <li><b>Every track</b>, with its sales, streams and share</li>
+        <li><b>Every store</b>, and what it brought in</li>
+        <li><b>Advances and costs</b>: what is recouped this time, what is left</li>
+        <li><b>The amount to pay</b>, easy to spot</li>
+        <li><b>Your logo</b> and contact details, if you like</li>
+      </ul>
+      <p class="petit">Three example PDF statements made by the tool: <a href="../royalty-statement-nadia-kross.pdf" target="_blank" rel="noopener">Nadia Kross</a>, <a href="../royalty-statement-olm.pdf" target="_blank" rel="noopener">Ølm</a>, <a href="../royalty-statement-verso-dub.pdf" target="_blank" rel="noopener">Verso Dub</a>.</p>
+    </div>
+  </div>
 </section>
 
 <section class="large">
   <h2>Built for electronic labels</h2>
-  <div class="grille quatre">
+  <div class="grille six">
     <div class="carte"><h3>Advances and costs</h3>
-      <p>Advances, mastering, pressing: recouped from the artist's share before any payout, and carried over between statements.</p></div>
+      <p>Advances, mastering, pressing: recouped from the artist's share, or before the split if your deals are 50/50 after costs. What's left rolls over to the next statement.</p></div>
     <div class="carte"><h3>Remixes and various-artists EPs</h3>
       <p>A remix split between the original artist and the remixer, a four-artist EP: each track gets its own splits.</p></div>
+    <div class="carte"><h3>Vinyl, licensing, merch</h3>
+      <p>No file? Type the sale in by hand: it goes on the artist's statement with everything else.</p></div>
+    <div class="carte"><h3>Small amounts</h3>
+      <p>Set a minimum payment, €50 for example. Anything below it is carried over to next time, and the statement says so.</p></div>
     <div class="carte"><h3>Your files stay with you</h3>
-      <p>Everything is computed in your browser. No sales file is uploaded to a server.</p></div>
+      <p>Everything is calculated in your browser. Once the page is open, you can even go offline.</p></div>
     <div class="carte"><h3>Nothing to install</h3>
-      <p>Just a web page, nothing to install. No demo to book, no sales call. Statements in English or French.</p></div>
+      <p>Just a web page. No demo to book, no sales call. Statements in English or French.</p></div>
   </div>
 </section>
 
 <section class="large">
-  <h2>Planned pricing</h2>
+  <h2>How does it compare with a spreadsheet?</h2>
+  <p class="intro">A spreadsheet is fine for two artists. If you'd rather stick with one, our <a href="royalty-statement-template.html">Excel template</a> is free.</p>
+  <table class="compare">
+    <thead><tr><td></td><th scope="col">Spreadsheet</th><th scope="col">Ledgerline</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Several distributors</th><td>Columns to rearrange by hand</td><td>Columns detected, currencies converted</td></tr>
+      <tr><th scope="row">Shared remix</th><td>One formula per track</td><td>One split per track, remembered</td></tr>
+      <tr><th scope="row">Unrecouped advance</th><td>Copied from one quarter to the next</td><td>Carried over by itself</td></tr>
+      <tr><th scope="row">Artist statements</th><td>Exported one by one</td><td>One PDF per artist, all in one click</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="large">
+  <h2>Simple pricing</h2>
+  <p class="intro">Today everything is free, with no limits. When subscriptions open we'll tell you first, and these will be the prices.</p>
   <div class="prix">
     <div class="carte"><h3>Small label</h3>
       <div class="montant">€0</div>
       <p>up to 3 artists</p>
-      <ul><li>Unlimited PDF statements</li><li>Advances and costs</li></ul></div>
+      <ul><li>Every feature of the tool</li><li>Unlimited PDF statements</li></ul></div>
     <div class="carte mise"><h3>Label</h3>
       <div class="montant">€9 <small style="font-size:16px;color:var(--doux)">/ month</small></div>
-      <p>unlimited artists</p>
-      <ul><li>Everything in the free plan</li><li>Email statements to artists</li><li>Statement history</li></ul></div>
+      <p>unlimited artists (about $9.50 or £7.50)</p>
+      <ul><li>Everything in the free plan</li><li>Email statements to artists</li><li>3&nbsp;months free for the first 50&nbsp;labels to sign up</li></ul></div>
   </div>
 </section>
 
@@ -201,19 +247,23 @@
     <p class="petit" style="margin:0">We only write to you about Ledgerline: a short welcome, then a note when subscriptions open. To stop hearing from us, just reply “STOP”. <a href="mentions-legales.html#donnees">Your data</a></p>
     <div class="retour" id="retour"></div>
   </form>
-  <p class="petit">Want to try it before signing up, or already signed up? <a href="https://app.ledgerlineroyalties.com/en">Open the tool</a></p>
+  <p class="petit">Want to try it before signing up, or already signed up? <a href="https://app.ledgerlineroyalties.com/en" data-goatcounter-click="clic-outil-en">Open the tool</a></p>
 </section>
 
 <section class="large">
   <h2>Questions</h2>
   <details><summary>Which distributors?</summary>
-    <p>Any that lets you download your sales as a CSV, TSV or Excel (.xlsx) file. Columns from Bandcamp, DistroKid, TuneCore, FUGA, Ditto and LabelGrid are detected automatically. With any other, if a column isn't detected, you pick it once and it's remembered.</p></details>
+    <p>Any that lets you download your sales as a CSV, TSV or Excel (.xlsx) file. Columns from Bandcamp, DistroKid, TuneCore, FUGA, Ditto and LabelGrid are detected automatically. With any other, if a column isn't detected, you pick it once and it's remembered. Our guide shows <a href="find-your-sales-report.html">where to find this file at each distributor</a>.</p></details>
   <details><summary>Where does my data go?</summary>
-    <p>Your sales files never leave your computer: the maths runs in your browser and your settings stay with you.</p></details>
+    <p>Your sales files never leave your computer: the maths runs in your browser and your settings stay with you. You can check it yourself: open the tool, go offline, and make your statements.</p></details>
   <details><summary>My distributor isn't recognised?</summary>
     <p>Pick the columns once, by hand: it's remembered. You can also send us a sample file (with fake numbers if you prefer) at <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a>: we'll add it so it's recognised automatically.</p></details>
-  <details><summary>Is the trial free?</summary>
-    <p>Yes, completely: no card, no commitment. The prices above will apply when subscriptions open, and we'll tell you beforehand.</p></details>
+  <details><summary>Can I start midway, with advances already partly recouped?</summary>
+    <p>Yes: in step&nbsp;2, enter what is still to recoup on each artist's advance, and anything you still owe them from last time. The tool carries on from there and rolls the balance over from one statement to the next.</p></details>
+  <details><summary>What happens if I close the page?</summary>
+    <p>Your splits, advances and closed periods are kept in your browser: next time, all you have to do is drop in the new files. The “Download my settings” button gives you a backup, or moves them to another computer.</p></details>
+  <details><summary>Is it free to try?</summary>
+    <p>Yes, completely: no card, no commitment. Nothing will become paid without your say-so: when subscriptions open, you choose.</p></details>
   <details><summary>Would you rather stay on Excel?</summary>
     <p>Use our <a href="royalty-statement-template.html">royalty statement template</a>: it's free, with no sign-up, and comes with a calculator.</p></details>
   <details><summary>How often should I send statements?</summary>
@@ -226,7 +276,7 @@
 </main>
 
 <footer><div class="large">
-  <p>Ledgerline · made in France by Maxime Le Gac · <a href="royalty-statement-template.html">Free Excel template</a> · <a href="mentions-legales.html" id="mentions">Legal notice and data</a> · <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a></p>
+  <p>Ledgerline · made in France by Maxime Le Gac · <a href="royalty-statement-template.html">Free Excel template</a> · <a href="find-your-sales-report.html">Find your sales report</a> · <a href="mentions-legales.html" id="mentions">Legal notice and data</a> · <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a></p>
 </div></footer>
 
 <script>
@@ -262,6 +312,16 @@
       if(rep.ok) e.target.reset();
     }catch(err){ r.textContent = en?'Something went wrong, please try again.':'Un souci, réessayez dans un instant.'; }
   });
+</script>
+<script>
+  // Vidéo de présentation : le gros bouton la lance, puis laisse la place aux commandes du navigateur. Une lecture = un évènement compté.
+  (function(){ const v=document.querySelector('.film video'), b=document.querySelector('.lire'); let compte=false;
+    v.controls=false;
+    b.addEventListener('click',()=>{ v.controls=true; v.play(); v.focus(); });
+    v.addEventListener('play',()=>{ v.controls=true; b.style.display='none';
+      if(!compte && window.goatcounter && window.goatcounter.count){ compte=true; window.goatcounter.count({path:'video-'+document.documentElement.lang, title:'vidéo de présentation', event:true}); } });
+    v.addEventListener('ended',()=>{ if(document.fullscreenElement) document.exitFullscreen(); v.controls=false; v.load(); b.style.display=''; });
+  })();
 </script>
 <script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
