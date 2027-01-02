@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free royalty statement template for record labels (Excel)</title>
+<meta name="description" content="A free Excel template to make royalty statements for your label's artists, plus a calculator: sales, artist's share, advances and costs recouped.">
+<link rel="canonical" href="https://ledgerlineroyalties.com/en/royalty-statement-template.html">
+<link rel="alternate" hreflang="fr" href="https://ledgerlineroyalties.com/modele-releve-royalties.html">
+<link rel="alternate" hreflang="en" href="https://ledgerlineroyalties.com/en/royalty-statement-template.html">
+<link rel="alternate" hreflang="x-default" href="https://ledgerlineroyalties.com/en/royalty-statement-template.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledgerline">
+<meta property="og:title" content="Free royalty statement template for record labels (Excel)">
+<meta property="og:description" content="An Excel file ready to fill in for your artist statements, plus a calculator. No sign-up.">
+<meta property="og:url" content="https://ledgerlineroyalties.com/en/royalty-statement-template.html">
+<meta property="og:image" content="https://ledgerlineroyalties.com/og-image-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{--fond:#0d0e12;--fond2:#15171d;--carte:#1b1e26;--trait:#2a2e39;--texte:#eceef3;--doux:#a3a9b7;--accent:#c6ff3d;--accent2:#7c5cff;--rayon:14px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;font-size:17px}
+  a{color:var(--accent)}
+  .large{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.barre{position:sticky;top:0;z-index:5;background:rgba(13,14,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+  header.barre .large{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:20px;display:flex;align-items:center;gap:10px}
+  .logo svg{width:30px;height:30px;flex:none}
+  .langues a{display:inline-block;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;font-size:14px;line-height:1.5;text-decoration:none}
+  .langues a.actif{color:var(--accent);border-color:var(--accent)}
+  /* Le bouton « S'inscrire » reste dans la barre du haut : la suite est toujours à un clic. */
+  .droite{display:flex;align-items:center;gap:12px}
+  .cta{background:var(--accent);color:#0d0e12;font-weight:700;font-size:14px;padding:7px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
+  .cta:hover{filter:brightness(1.08)}
+  @media (max-width:420px){header.barre .large{padding:0 14px}.logo{font-size:17px;gap:8px}.logo svg{width:24px;height:24px}.droite{gap:8px}.langues a{padding:3px 7px;font-size:13px}.cta{padding:6px 10px;font-size:13px}}
+  .hero{padding:88px 24px 56px;text-align:center}
+  .etiquette{display:inline-block;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(198,255,61,.35);padding:4px 12px;border-radius:99px;margin-bottom:22px}
+  h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:860px;margin:0 auto 20px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
+  .bouton{display:inline-block;font-family:inherit;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
+  .bouton:hover{filter:brightness(1.08)}
+  .bouton.second{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1px #4a5063}
+  .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+  .petit{font-size:14px;color:var(--doux);margin-top:14px}
+  .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .apercu table{width:100%;border-collapse:collapse;font-size:15px}
+  .apercu th,.apercu td{padding:10px 12px;border-bottom:1px solid var(--trait)}
+  .apercu th{color:var(--doux);font-weight:600;text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.8px}
+  .apercu td.n,.apercu th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .apercu td:first-child{white-space:nowrap}
+  .apercu .pdf{color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:none}
+  .apercu .pdf:hover{text-decoration:underline}
+  .apercu + .petit{margin-top:16px}
+  .outil{margin:0}
+  .outil img{display:block;width:100%;height:auto;border-radius:var(--rayon);border:1px solid var(--trait);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .outil figcaption{color:var(--doux);font-size:15px;margin-top:14px}
+  section.large{padding-top:clamp(52px,8vw,80px)}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+  .intro{color:var(--doux);max-width:680px;margin-bottom:38px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
+  .carte b.num{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:10px;background:rgba(124,92,255,.18);color:#b9a9ff;margin-bottom:14px}
+  .carte h3{font-size:19px;margin-bottom:8px}
+  .carte p{color:var(--doux);font-size:16px}
+  .prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px}
+  .prix .carte .montant{font-size:40px;font-weight:800;margin:6px 0 2px}
+  .prix .carte.mise{border-color:var(--accent)}
+  .prix ul{list-style:none;margin-top:14px}
+  .prix li{padding:5px 0;color:var(--doux)}
+  .prix li::before{content:"✓  ";color:var(--accent)}
+  form{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:28px;max-width:640px;display:grid;gap:16px}
+  label{font-size:15px;color:var(--doux);display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:16px;background:var(--fond);color:var(--texte);border:1px solid var(--trait);border-radius:10px;padding:12px 14px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .retour{padding:14px;border-radius:10px;background:rgba(198,255,61,.1);color:var(--accent);display:none}
+  details{border-bottom:1px solid var(--trait);padding:18px 0;max-width:760px}
+  summary{cursor:pointer;font-weight:600;font-size:18px}
+  details p{color:var(--doux);margin-top:10px}
+  footer{border-top:1px solid var(--trait);margin-top:clamp(52px,8vw,80px);padding:34px 0 50px;color:var(--doux);font-size:14px}
+  footer a{color:var(--doux)}
+  .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){.deux{grid-template-columns:1fr}.apercu{padding:12px}.apercu .net,.apercu .droits{display:none !important}.apercu td:first-child{white-space:normal}.apercu table{font-size:14px}.apercu th,.apercu td{padding:8px 6px}.apercu th{font-size:11px;letter-spacing:.3px}.apercu th.n{white-space:normal}.etiquette{font-size:10.5px;letter-spacing:.6px;padding:4px 10px;border-radius:14px}}
+  .grille.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:640px){.grille.quatre{grid-template-columns:1fr}}
+  @media (max-width:380px){.apercu{padding:8px}.apercu table{font-size:13px}.apercu th,.apercu td{padding:8px 4px}}
+</style>
+<style>
+  .logo{color:inherit;text-decoration:none}
+  .hero{padding-bottom:0}
+  .feuille{margin:48px auto 0;max-width:860px;background:#fff;color:#16181d;border-radius:var(--rayon);padding:clamp(16px,3vw,30px);text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .feuille .tete{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;margin-bottom:18px}
+  .feuille .titre{font-size:23px;font-weight:800;line-height:1.2;margin-bottom:10px}
+  .feuille dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:14px;align-content:start;justify-content:start}
+  .feuille dt{color:#5d6472} .feuille dd{font-weight:600}
+  .feuille .somme dd{text-align:right;font-variant-numeric:tabular-nums} .feuille .payer{color:#17703d;font-weight:800}
+  .feuille table{width:100%;border-collapse:collapse;font-size:14px}
+  .feuille th{background:#1b1e26;color:#fff;font-weight:600;text-align:left;padding:8px 10px}
+  .feuille td{padding:8px 10px;border-bottom:1px solid #d9dce3}
+  .feuille .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .calcul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;max-width:960px}
+  .calcul form{max-width:none}
+  .calcul form,.calcul form *{min-width:0}
+  .calcul .deux{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  #calculateur{scroll-margin-top:40px}
+  fieldset{border:none;display:grid;gap:8px} legend{font-size:15px;color:var(--doux);margin-bottom:6px}
+  .choix{display:flex;gap:10px;align-items:flex-start;color:var(--texte)} .choix input{margin-top:5px;accent-color:var(--accent)}
+  .resultat{background:var(--carte);border:1px solid var(--accent);border-radius:var(--rayon);padding:28px}
+  .resultat dl{display:grid;grid-template-columns:1fr auto;gap:10px 16px}
+  .resultat dt{color:var(--doux)} .resultat dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .resultat .grand{font-size:22px;font-weight:800;color:var(--accent);border-top:1px solid var(--trait);padding-top:12px;margin-top:4px}
+  .resultat p{color:var(--doux);font-size:15px;margin-top:18px}
+  .liste{max-width:760px;padding-left:22px;color:var(--doux)} .liste li{padding:5px 0} .liste b{color:var(--texte)}
+  .suite{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:clamp(22px,4vw,38px);max-width:960px} .suite p{color:var(--doux);margin-bottom:22px;max-width:680px} .suite .boutons{justify-content:flex-start}
+  @media (max-width:900px){.calcul{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.calcul .deux{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:640px){.feuille .isrc,.feuille .part{display:none}.feuille th,.feuille td{padding:7px 6px}.feuille table,.feuille dl{font-size:13px}}
+  @media (max-width:400px){.feuille table{font-size:12px}.feuille th,.feuille td{padding:6px 3px}.feuille th.n{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="barre"><div class="large">
+  <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</a>
+  <div class="droite">
+    <div class="langues" role="group" aria-label="Langue / Language"><a lang="fr" hreflang="fr" href="../modele-releve-royalties.html">FR</a> <a class="actif" lang="en" aria-current="true" href="royalty-statement-template.html">EN</a></div>
+    <a class="cta" href="./#liste">Sign up</a>
+  </div>
+</div></header>
+
+<main>
+<div class="hero large">
+  <span class="etiquette">Free, no sign-up</span>
+  <h1>Royalty statement template for your label</h1>
+  <p class="sous">An Excel file ready to fill in: paste your sales, set each artist's share, and their statement fills itself in, with advances and costs recouped.</p>
+  <div class="boutons">
+    <a class="bouton" href="../royalty-statement-template.xlsx" download data-goatcounter-click="modele-excel-en">Download the Excel template</a>
+    <a class="bouton second" href="#calculateur">Work out an amount</a>
+  </div>
+  <p class="petit">46&nbsp;KB .xlsx file, no macros. It also opens in Google&nbsp;Sheets and LibreOffice.</p>
+
+  <div class="feuille">
+    <div class="tete">
+      <div><p class="titre">Royalty statement</p>
+        <dl><dt>Label</dt><dd>Example Label</dd><dt>Artist</dt><dd>Nadia Kross</dd><dt>Period</dt><dd>Q3 2026</dd></dl></div>
+      <dl class="somme"><dt>Total royalties</dt><dd>157.20</dd><dt>Advance and costs recouped</dt><dd>0.00</dd><dt class="payer">Payable to you</dt><dd class="payer">157.20</dd><dt>Still to recoup later</dt><dd>0.00</dd></dl>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Track</th><th scope="col" class="isrc">ISRC</th><th scope="col">Store</th><th scope="col" class="n">Net sales</th><th scope="col" class="n part">Share</th><th scope="col" class="n">Royalties</th></tr></thead>
+      <tbody>
+      <tr><td>Hollow Signal</td><td class="isrc">FRTNT2600001</td><td>Beatport</td><td class="n">110.40</td><td class="n part">50%</td><td class="n">55.20</td></tr>
+      <tr><td>Hollow Signal</td><td class="isrc">FRTNT2600001</td><td>Spotify</td><td class="n">142.80</td><td class="n part">50%</td><td class="n">71.40</td></tr>
+      <tr><td>Night Grid</td><td class="isrc">FRTNT2600002</td><td>Apple Music</td><td class="n">61.20</td><td class="n part">50%</td><td class="n">30.60</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="petit">The “Statement” sheet of the template, with the example provided (made-up names and figures).</p>
+</div>
+
+<section class="large">
+  <h2>Three sheets to follow</h2>
+  <p class="intro">Fill in the yellow cells, the rest is calculated. The file opens with five lines of instructions.</p>
+  <div class="grille">
+    <div class="carte"><b class="num">1</b>
+      <h3>Sales</h3>
+      <p>Paste the rows from your distributor, Bandcamp and your vinyl sales: up to 1,000.</p></div>
+    <div class="carte"><b class="num">2</b>
+      <h3>Artists</h3>
+      <p>Each artist's share, the advance still to recoup and the costs to take out. Up to 30 artists.</p></div>
+    <div class="carte"><b class="num">3</b>
+      <h3>Statement</h3>
+      <p>Pick the artist from the list: their sales and the amount to pay appear, ready to save as a PDF.</p></div>
+  </div>
+</section>
+
+<section class="large" id="calculateur">
+  <h2>Calculator: how much do you owe the artist?</h2>
+  <p class="intro">Change the numbers and the result follows. Everything is worked out in your browser, nothing is sent.</p>
+  <div class="calcul">
+    <form id="calcul">
+      <div class="deux">
+        <label>Net sales received by the label<input name="ventes" type="number" inputmode="decimal" min="0" step="any" value="1200"></label>
+        <label>Currency<select name="devise"><option value="USD" selected>$ (US dollar)</option><option value="GBP">£ (pound)</option><option value="EUR">€ (euro)</option></select></label>
+      </div>
+      <label>Artist's share (%)<input name="part" type="number" inputmode="decimal" min="0" max="100" step="any" value="50"></label>
+      <div class="deux">
+        <label>Advance still to recoup<input name="avance" type="number" inputmode="decimal" min="0" step="any" value="300"></label>
+        <label>Costs (mastering, pressing…)<input name="frais" type="number" inputmode="decimal" min="0" step="any" value="150"></label>
+      </div>
+      <fieldset><legend>Costs are taken out of</legend>
+        <label class="choix"><input type="radio" name="mode" value="artiste" checked><span>the artist's share</span></label>
+        <label class="choix"><input type="radio" name="mode" value="ventes"><span>the sales, before the split (“50/50 after costs” deal)</span></label>
+      </fieldset>
+    </form>
+    <div class="resultat" aria-live="polite">
+      <dl>
+        <dt>Artist's royalties</dt><dd id="r-droits">600</dd>
+        <dt>Recouped this time</dt><dd id="r-deduit">450</dd>
+        <dt class="grand">To pay</dt><dd class="grand" id="r-payer">150</dd>
+        <dt>Still to recoup next time</dt><dd id="r-reste">0</dd>
+        <dt>Label's share of the sales</dt><dd id="r-label">600</dd>
+      </dl>
+      <p id="r-phrase"></p>
+    </div>
+  </div>
+</section>
+
+<section class="large">
+  <h2>What goes in a royalty statement?</h2>
+  <p class="intro">The artist should be able to redo the maths themselves. The template has everything they need:</p>
+  <ul class="liste">
+    <li><b>Who and when</b>: the label, the artist, the period and the statement date.</li>
+    <li><b>The sales</b>, track by track and store by store, with the number of sales or streams and the amount the label received.</li>
+    <li><b>The artist's share</b> from their contract, and the royalties it gives.</li>
+    <li><b>What is taken out</b>: the advance and the costs, and what is left of them for the next period.</li>
+    <li><b>The amount to pay</b>, easy to spot, with the currency.</li>
+  </ul>
+</section>
+
+<section class="large">
+  <div class="suite">
+    <h2>Thousands of rows, several artists?</h2>
+    <p>Ledgerline reads the files from your distributor and Bandcamp as they are, groups the sales and prepares each artist's PDF statement in a few minutes. Your files never leave your computer.</p>
+    <div class="boutons">
+      <a class="bouton" href="https://app.ledgerlineroyalties.com/en#result">See the tool with an example</a>
+      <a class="bouton second" href="./#liste">Sign up: 3&nbsp;months free</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="large">
+  <p>Ledgerline · made in France by Maxime Le Gac · <a href="mentions-legales.html">Legal notice and data</a> · <a href="mailto:contact@ledgerlineroyalties.com">contact@ledgerlineroyalties.com</a></p>
+</div></footer>
+
+<script>
+  // Calculateur : mêmes règles que l'outil et que le modèle Excel (rien n'est envoyé).
+  const en = document.documentElement.lang === 'en', f = document.getElementById('calcul');
+  const centimes = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  function calculer() {
+    const v = (n) => Math.max(0, parseFloat(String(f.elements[n].value).replace(',', '.')) || 0);
+    const ventes = v('ventes'), part = Math.min(100, v('part')), avance = v('avance'), frais = v('frais'), avant = f.elements.mode.value === 'ventes';
+    const argent = (x) => new Intl.NumberFormat(en ? (f.elements.devise.value === 'USD' ? 'en-US' : 'en-GB') : 'fr-FR', { style: 'currency', currency: f.elements.devise.value }).format(x);
+    // Avant le partage : les frais sortent des ventes ; s'ils les dépassent, le reste attend la période suivante.
+    const fraisVentes = avant ? Math.min(ventes, frais) : 0, base = ventes - fraisVentes;
+    const droits = centimes(base * part / 100), aDeduire = avance + (avant ? 0 : frais);
+    const deduit = Math.min(droits, aDeduire), payer = centimes(droits - deduit), reste = centimes(aDeduire - deduit + (avant ? frais - fraisVentes : 0));
+    const poser = (id, x) => { document.getElementById(id).textContent = argent(x); };
+    poser('r-droits', droits); poser('r-deduit', deduit); poser('r-payer', payer); poser('r-reste', reste); poser('r-label', centimes(base - droits));
+    const pc = (en ? part + '%' : String(part).replace('.', ',') + '\u00a0%');
+    const debut = avant ? (en ? `${argent(ventes)} of sales − ${argent(fraisVentes)} of costs = ${argent(base)} to split. ` : `${argent(ventes)} de ventes − ${argent(fraisVentes)} de frais = ${argent(base)} à partager. `) : '';
+    document.getElementById('r-phrase').textContent = debut + (en ? `${argent(base)} × ${pc} = ${argent(droits)} for the artist. ` : `${argent(base)} × ${pc} = ${argent(droits)} pour l'artiste. `)
+      + (aDeduire ? (en ? `${argent(deduit)} is recouped, so you pay ${argent(payer)}.` : `On déduit ${argent(deduit)}\u00a0: il reste ${argent(payer)} à payer.`) : (en ? `Nothing to recoup, so you pay ${argent(payer)}.` : `Rien à déduire\u00a0: ${argent(payer)} à payer.`));
+  }
+  let compte = false;
+  f.addEventListener('input', () => { calculer(); if (!compte && window.goatcounter && window.goatcounter.count) { compte = true; window.goatcounter.count({ path: en ? 'calculateur-en' : 'calculateur', title: 'Calculateur', event: true }); } });
+  f.addEventListener('submit', (e) => e.preventDefault());
+  calculer();
+</script>
+<script data-goatcounter="https://ledgerline.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
