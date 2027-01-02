@@ -37,7 +37,7 @@
   .logo svg{width:30px;height:30px;flex:none}
   .langues a{display:inline-block;border:1px solid var(--trait);color:var(--doux);padding:4px 10px;border-radius:8px;font-size:14px;line-height:1.5;text-decoration:none}
   .langues a.actif{color:var(--accent);border-color:var(--accent)}
-  /* Le bouton « Essayer » reste dans la barre du haut : la suite est toujours à un clic. */
+  /* Le bouton « S'inscrire » reste dans la barre du haut : la suite est toujours à un clic. */
   .droite{display:flex;align-items:center;gap:12px}
   .cta{background:var(--accent);color:#0d0e12;font-weight:700;font-size:14px;padding:7px 14px;border-radius:9px;text-decoration:none;white-space:nowrap}
   .cta:hover{filter:brightness(1.08)}
@@ -49,6 +49,8 @@
   .sous{color:var(--doux);font-size:clamp(17px,2vw,20px);max-width:720px;margin:0 auto 34px}
   .bouton{display:inline-block;font-family:inherit;background:var(--accent);color:#0d0e12;font-weight:700;padding:15px 28px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;font-size:17px}
   .bouton:hover{filter:brightness(1.08)}
+  .bouton.second{background:transparent;color:var(--texte);box-shadow:inset 0 0 0 1px #4a5063}
+  .boutons{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
   .petit{font-size:14px;color:var(--doux);margin-top:14px}
   .apercu{margin:56px auto 0;max-width:900px;background:var(--fond2);border:1px solid var(--trait);border-radius:var(--rayon);padding:22px;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.45)}
   .apercu table{width:100%;border-collapse:collapse;font-size:15px}
@@ -99,7 +101,7 @@
   <div class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="5" y1="32" x2="59" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="32" rx="14" ry="10" transform="rotate(-22 32 32)" fill="#c6ff3d"/></svg>Ledgerline</div>
   <div class="droite">
     <div class="langues" role="group" aria-label="Langue / Language"><a class="actif" lang="fr" aria-current="true" href="./">FR</a> <a lang="en" hreflang="en" href="en/">EN</a></div>
-    <a class="cta" href="#liste">Essayer</a>
+    <a class="cta" href="#liste">S'inscrire</a>
   </div>
 </div></header>
 
@@ -108,8 +110,12 @@
   <span class="etiquette">Pour les labels de musique électronique</span>
   <h1>Les relevés de vos artistes en <em>5&nbsp;minutes</em>, pas en un week&#8209;end.</h1>
   <p class="sous">Déposez les fichiers de ventes de votre distributeur et de Bandcamp. Ledgerline calcule la part de chaque artiste, déduit les avances et les frais, et prépare son relevé en PDF. Vos fichiers de ventes ne sont jamais envoyés sur un serveur.</p>
-  <a class="bouton" href="#liste">Essayer l'outil gratuitement</a>
-  <p class="petit">Inscription en 30&nbsp;secondes, puis l'outil s'ouvre. Les 50 premiers labels inscrits&nbsp;: 3 mois offerts à l'ouverture.</p>
+  <!-- Voir l'outil d'abord, sans inscription : sur les 32 premières visites, personne n'était allé plus loin que le formulaire. -->
+  <div class="boutons">
+    <a class="bouton" href="https://app.ledgerlineroyalties.com/#resultat">Voir l'outil avec un exemple</a>
+    <a class="bouton second" href="#liste">S'inscrire&nbsp;: 3&nbsp;mois offerts</a>
+  </div>
+  <p class="petit">L'exemple s'ouvre tout de suite, sans inscription. 3&nbsp;mois offerts aux 50&nbsp;premiers labels inscrits.</p>
 
   <div class="apercu">
     <table>
@@ -130,7 +136,7 @@
   <div class="grille">
     <div class="carte"><b class="num">1</b>
       <h3>Déposez vos fichiers</h3>
-      <p>Les CSV de votre distributeur, de Bandcamp, de vos ventes de vinyles. Les colonnes sont reconnues toutes seules.</p>
+      <p>Les fichiers CSV ou Excel de votre distributeur, de Bandcamp, de vos ventes de vinyles. Les colonnes sont reconnues toutes seules.</p>
       </div>
     <div class="carte"><b class="num">2</b>
       <h3>Indiquez les parts</h3>
@@ -185,30 +191,30 @@
 </section>
 
 <section class="large" id="liste">
-  <h2>Essayer Ledgerline</h2>
-  <p class="intro">Juste après l'inscription, l'outil d'essai s'ouvre&nbsp;: vous pouvez l'utiliser tout de suite avec vos propres fichiers. On vous écrit à l'ouverture de la version complète. Les 50 premiers labels inscrits auront 3 mois offerts.</p>
+  <h2>Inscrivez votre label&nbsp;: 3&nbsp;mois offerts</h2>
+  <p class="intro">Pour les 50 premiers labels inscrits. C'est gratuit et sans carte bancaire. Juste après, l'outil s'ouvre&nbsp;: vous pouvez l'utiliser tout de suite avec vos propres fichiers.</p>
   <form id="formulaire">
     <div class="deux">
       <label>Nom du label<input name="label" required maxlength="120"></label>
       <label>E-mail<input name="email" type="email" required maxlength="160"></label>
     </div>
     <div class="deux">
-      <label>Nombre d'artistes
-        <select name="artistes" required><option value="">—</option><option>1–3</option><option>4–10</option><option>11–30</option><option>31+</option></select></label>
-      <label>Distributeur(s)<input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
+      <label>Nombre d'artistes (facultatif)
+        <select name="artistes"><option value="">—</option><option>1–3</option><option>4–10</option><option>11–30</option><option>31+</option></select></label>
+      <label>Distributeur(s) (facultatif)<input name="distributeur" maxlength="160" placeholder="LabelWorx, DistroKid…"></label>
     </div>
     <label>Qu'est-ce qui vous prend le plus de temps aujourd'hui&nbsp;? (facultatif)<textarea name="douleur" rows="3" maxlength="1000"></textarea></label>
-    <button class="bouton" type="submit">M'inscrire et essayer l'outil</button>
-    <p class="petit" style="margin:0">Votre e-mail sert seulement à vous prévenir de l'ouverture. Pour ne plus rien recevoir, répondez simplement «&nbsp;STOP&nbsp;». <a href="mentions-legales.html#donnees">Vos données</a></p>
+    <button class="bouton" type="submit">M'inscrire et ouvrir l'outil</button>
+    <p class="petit" style="margin:0">On vous écrit seulement au sujet de Ledgerline&nbsp;: un mot de bienvenue, puis l'ouverture de la version complète. Pour ne plus rien recevoir, répondez simplement «&nbsp;STOP&nbsp;». <a href="mentions-legales.html#donnees">Vos données</a></p>
     <div class="retour" id="retour"></div>
   </form>
-  <p class="petit">Déjà inscrit&nbsp;? <a class="lien-outil" href="https://app.ledgerlineroyalties.com/">Ouvrir l'outil</a></p>
+  <p class="petit">Envie d'essayer avant de vous inscrire, ou déjà inscrit&nbsp;? <a href="https://app.ledgerlineroyalties.com/">Ouvrir l'outil</a></p>
 </section>
 
 <section class="large">
   <h2>Questions</h2>
   <details><summary>Quels distributeurs&nbsp;?</summary>
-    <p>Tous ceux qui vous laissent télécharger vos ventes en fichier CSV ou TSV, comme Bandcamp ou DistroKid. Un fichier Excel (.xlsx)&nbsp;? Enregistrez-le d'abord en CSV depuis Excel. Si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu.</p>
+    <p>Tous ceux qui vous laissent télécharger vos ventes en fichier CSV, TSV ou Excel (.xlsx), comme Bandcamp ou DistroKid. Si une colonne n'est pas reconnue, vous la choisissez une fois et c'est retenu.</p>
     </details>
   <details><summary>Où vont mes données&nbsp;?</summary>
     <p>Vos fichiers de ventes ne quittent pas votre ordinateur&nbsp;: le calcul se fait dans votre navigateur, et vos réglages restent chez vous.</p>
@@ -237,7 +243,7 @@
   // formulaire, et en face de chaque champ le numéro « entry.… » de la question correspondante.
   const ADRESSE_FORMULAIRE = "https://docs.google.com/forms/d/e/1FAIpQLSeTbUJzXqpJbWKXTUnd4kjHnZZ7AuFkZY9f5TIA8TbKjexY3g/formResponse";
   // Idée 6 : adresse de l'outil en ligne, montrée juste après l'inscription ; vide = pas encore en ligne.
-  const ADRESSE_OUTIL = document.documentElement.lang === "en" ? "https://app.ledgerlineroyalties.com/en" : "https://app.ledgerlineroyalties.com/";
+  const ADRESSE_OUTIL = document.documentElement.lang === "en" ? "https://app.ledgerlineroyalties.com/en#inscrit" : "https://app.ledgerlineroyalties.com/#inscrit";
   // Après l'inscription, l'outil s'ouvre tout seul dans l'onglet (le lien reste là si l'ouverture tarde).
   function merci(r,en){ r.textContent = en?'Thanks, you are on the list.':'Merci, vous êtes sur la liste.';
     if(ADRESSE_OUTIL){ r.append(en?' The tool is opening… ':' L\'outil s\'ouvre… ');
